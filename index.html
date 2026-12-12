@@ -1,409 +1,800 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HTML5 Device Benchmark</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --good: #4ade80;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-    }
-    .container {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    .sub { color: var(--muted); font-size: 0.85rem; margin: 0; }
-    .specs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 0.85rem;
-    }
-    .spec-box {
-      background: #0f172a;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .spec-label { color: var(--muted); font-size: 0.75rem; display: block; }
-    button {
-      width: 100%;
-      padding: 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #0f172a;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    button:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .progress-wrap {
-      width: 100%;
-      height: 8px;
-      background: #0f172a;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--good);
-      transition: width 0.2s ease;
-    }
-    .status {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      color: var(--accent);
-      min-height: 1.2em;
-    }
-    .total-score {
-      text-align: center;
-      padding: 12px;
-      background: #0f172a;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .total-score span {
-      display: block;
-      font-size: 2.4rem;
-      font-weight: 800;
-      color: var(--good);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.9rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
-    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-    canvas {
-      width: 100%;
-      height: 180px;
-      background: #020617;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-    #domSandbox {
-      height: 0;
-      overflow: hidden;
-      position: absolute;
-      pointer-events: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="card">
-      <h1>HTML5 Device Benchmark</h1>
-      <p class="sub">Tests single-core math, multi-core Web Workers, RAM throughput, DOM layout, and 2D Canvas GPU rasterization.</p>
-      <div class="specs" id="deviceSpecs"></div>
-    </div>
+<html><head><meta charset="utf-8"><title>Voxel World</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:sans-serif}
+canvas{display:block}
+#cross{position:fixed;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;mix-blend-mode:difference}
+#cross:before{left:9px;top:0;width:2px;height:20px}
+#cross:after{top:9px;left:0;height:2px;width:20px}
+#bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(0,0,0,.5);padding:4px;border-radius:4px}
+.slot{width:44px;height:44px;border:3px solid #444;box-sizing:border-box;position:relative}
+.slot.sel{border-color:#fff}
+.cnt{position:absolute;right:2px;bottom:0;color:#fff;font:bold 12px sans-serif;text-shadow:1px 1px 0 #000}
+#hud{position:fixed;top:8px;left:10px;color:#fff;font:14px sans-serif;text-shadow:1px 1px 2px #000;pointer-events:none}
+#hurt{position:fixed;inset:0;background:#f00;opacity:0;pointer-events:none;transition:opacity .35s}
+#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;background:rgba(0,0,0,.55);cursor:pointer;line-height:1.7}
+#reset{margin-top:14px;padding:6px 14px;cursor:pointer}
+#inv{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff}
+#inv .box{background:#2b2b2b;border:3px solid #777;padding:14px 20px;max-width:560px;max-height:90%;overflow:auto}
+#inv h2,#inv h3{margin:6px 0}
+#items{display:flex;flex-wrap:wrap;gap:8px}
+.it{display:flex;flex-direction:column;align-items:center;width:62px;font-size:12px}
+.it small{font-size:11px;color:#bbb}
+#rec{display:flex;flex-wrap:wrap;gap:6px}
+#rec button,#inv .row button{padding:6px 10px;cursor:pointer}
+#inv .row{margin-top:12px;display:flex;gap:8px}
+</style></head><body>
+<div id="cross"></div><div id="bar"></div><div id="hud"></div><div id="hurt"></div>
+<div id="inv"><div class="box"><h2>Inventory</h2><div id="items"></div><h3>Crafting</h3><div id="rec"></div>
+<div class="row"><button id="cbtn">Toggle creative (G)</button><button id="closeInv">Close (E)</button></div></div></div>
+<div id="msg"><div><h1>VOXEL WORLD</h1>Click to play<br>WASD move · Space jump/swim · Shift sprint<br>Hold left click mine/hit · Right click place<br>1-9, 0 select item (or wheel)<br>E inventory &amp; crafting · G creative mode · M mute · F fly<br>Punch trees → planks → pickaxe → stone<br>Zombies spawn in the dark. Use torches!<br>World auto-saves<br><button id="reset">Reset world</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const CS=16,H=64,R=6,NT=12,SEED=1337,SEA=27,DAY=300,SAVE='voxelworld_v1';
+// ids: 1-8 blocks, 9 water source, 10 torch, 20-26 flowing water (level = id-19)
+const BLOCKS={1:[0,1,2],2:[2,2,2],3:[3,3,3],4:[4,4,4],5:[6,5,6],6:[7,7,7],7:[8,8,8],8:[9,9,9],9:[10,10,10],10:[11,11,11]};
+for(let i=20;i<=26;i++)BLOCKS[i]=[10,10,10];
+const isW=b=>b===9||(b>=20&&b<=26),lvl=b=>b===9?8:b-19;
+const solid=b=>b!==0&&!isW(b)&&b!==10,tgt=b=>b!==0&&!isW(b);
+const DIRS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],HD=[[1,0],[-1,0],[0,1],[0,-1]];
+// items / tools
+const NAMES={1:'Grass',2:'Dirt',3:'Stone',4:'Sand',5:'Log',6:'Leaves',7:'Planks',8:'Bricks',9:'Water',10:'Torch'};
+const HARD={1:.6,2:.5,3:3,4:.5,5:1.5,6:.2,7:1.2,8:3,10:.05},NEEDP={3:1,8:1};
+const PMAX={1:60,2:132},PMULT={0:1,1:2.5,2:4},PNAME=['Hand','Wooden pickaxe','Stone pickaxe'];
+const RECIPES=[
+ {n:'Planks ×4',c:{5:1},o:{7:4}},
+ {n:'Torch ×4',c:{7:1},o:{10:4}},
+ {n:'Bricks ×4',c:{3:4},o:{8:4}},
+ {n:'Wooden pickaxe',c:{7:5},t:1},
+ {n:'Stone pickaxe',c:{7:2,3:3},t:2}];
 
-    <div class="card">
-      <button id="startBtn">Run Full Benchmark</button>
-      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="status" id="statusText">Ready. Keep this tab visible during the test.</div>
-    </div>
+// ---------- state ----------
+let edits={},tod=.2,noSave=false,loaded=null;
+let inv={},tools={1:0,2:0},dur={1:0,2:0},creative=false,mine=null,mouseL=false,invOpen=false;
+let AC=null,master=null,mus=null,nbuf=null,muted=false,musicT=3,caveT=10,SF=1;
+try{loaded=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}
+if(loaded){edits=loaded.e||{};if(typeof loaded.t=='number')tod=loaded.t;
+  inv=loaded.i||{};tools=loaded.k||{1:0,2:0};dur=loaded.u||{1:0,2:0};creative=!!loaded.c}
+const tier=()=>tools[2]>0?2:tools[1]>0?1:0;
 
-    <div class="card">
-      <canvas id="benchCanvas"></canvas>
-    </div>
+// ---------- noise ----------
+function hash(x,z){let h=Math.imul(x|0,374761393)^Math.imul(z|0,668265263)^Math.imul(SEED,144665);
+  h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vn(x,z){const xi=Math.floor(x),zi=Math.floor(z);let fx=x-xi,fz=z-zi;
+  fx=fx*fx*(3-2*fx);fz=fz*fz*(3-2*fz);
+  const a=hash(xi,zi),b=hash(xi+1,zi),c=hash(xi,zi+1),d=hash(xi+1,zi+1);
+  return a+(b-a)*fx+(c-a)*fz+(a-b-c+d)*fx*fz}
+function h3(x,y,z){let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263)^Math.imul(z|0,1274126177)^Math.imul(SEED,144665);
+  h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vn3(x,y,z){
+  const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
+  let fx=x-xi,fy=y-yi,fz=z-zi;
+  fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);fz=fz*fz*(3-2*fz);
+  const L=(a,b,t)=>a+(b-a)*t;
+  return L(
+    L(L(h3(xi,yi,zi),h3(xi+1,yi,zi),fx),L(h3(xi,yi+1,zi),h3(xi+1,yi+1,zi),fx),fy),
+    L(L(h3(xi,yi,zi+1),h3(xi+1,yi,zi+1),fx),L(h3(xi,yi+1,zi+1),h3(xi+1,yi+1,zi+1),fx),fy),fz)}
+function height(x,z){const n=vn(x/48,z/48)*.6+vn(x/20,z/20)*.28+vn(x/8,z/8)*.12;return Math.floor(14+n*36)}
+function isTree(x,z){if(hash(x*7+13,z*3+5)>=.012)return false;const h=height(x,z);return h>=SEA+3&&h<=38}
+function cave(x,y,z){
+  const a=vn3(x/18,y/12,z/18),b=vn3(x/18+40,y/12+40,z/18+40);
+  return Math.abs(a-.5)<.06&&Math.abs(b-.5)<.06}
 
-    <div class="card">
-      <div class="total-score">
-        <small style="color: var(--muted)">COMPOSITE DEVICE SCORE</small>
-        <span id="totalScore">—</span>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Workload</th>
-            <th style="text-align:right">Metric</th>
-            <th style="text-align:right">Score</th>
-          </tr>
-        </thead>
-        <tbody id="resultsBody">
-          <tr><td>1. CPU Single-Core (Math)</td><td class="num" id="m-single">—</td><td class="num" id="s-single">—</td></tr>
-          <tr><td>2. CPU Multi-Core (Workers)</td><td class="num" id="m-multi">—</td><td class="num" id="s-multi">—</td></tr>
-          <tr><td>3. RAM Array Bandwidth</td><td class="num" id="m-mem">—</td><td class="num" id="s-mem">—</td></tr>
-          <tr><td>4. DOM & CSS Reflow</td><td class="num" id="m-dom">—</td><td class="num" id="s-dom">—</td></tr>
-          <tr><td>5. HTML5 Canvas 2D GPU</td><td class="num" id="m-gpu">—</td><td class="num" id="s-gpu">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+// ---------- procedural texture atlas ----------
+const ac=document.createElement('canvas');ac.width=NT*16;ac.height=16;
+const actx=ac.getContext('2d');
+const rnd=(i,x,y)=>hash(i*131+x,y*977+i);
+const vary=(c,x,y,i,a)=>{const v=(rnd(i,x,y)-.5)*a;return[c[0]+v,c[1]+v,c[2]+v]};
+function paint(i,fn){for(let y=0;y<16;y++)for(let x=0;x<16;x++){const c=fn(x,y);
+  actx.fillStyle=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;actx.fillRect(i*16+x,y,1,1)}}
+paint(0,(x,y)=>vary([88,160,58],x,y,0,36));
+paint(1,(x,y)=>vary(y<3+(rnd(1,x,0)*3|0)?[88,160,58]:[134,96,67],x,y,1,30));
+paint(2,(x,y)=>vary([134,96,67],x,y,2,30));
+paint(3,(x,y)=>vary([125,125,125],x,y,3,40));
+paint(4,(x,y)=>vary([219,207,163],x,y,4,20));
+paint(5,(x,y)=>vary(x%4==0?[80,60,36]:[104,80,50],x,y,5,16));
+paint(6,(x,y)=>{const d=Math.hypot(x-7.5,y-7.5);if(d>7)return vary([104,80,50],x,y,6,10);
+  return vary((d|0)%3==0?[150,115,70]:[180,145,92],x,y,6,14)});
+paint(7,(x,y)=>rnd(7,x,y)<.3?[30,90,25]:vary([55,130,45],x,y,7,30));
+paint(8,(x,y)=>vary(y%4==3?[110,85,50]:[168,136,84],x,y,8,16));
+paint(9,(x,y)=>{const off=((y/4)|0)%2?4:0;const m=y%4==3||(x+off)%8==7;
+  return m?vary([170,170,165],x,y,9,10):vary([150,72,58],x,y,9,24)});
+paint(10,(x,y)=>vary([45,95,210],x,y,10,24));
+paint(11,(x,y)=>y<5?vary([255,190,50],x,y,11,40):vary([110,75,40],x,y,11,20));
+const url=ac.toDataURL();
+{const st=document.createElement('style');st.textContent='.ic{background-image:url('+url+');image-rendering:pixelated}';document.head.appendChild(st)}
 
-  <div id="domSandbox"></div>
+// ---------- three.js setup ----------
+const renderer=new THREE.WebGLRenderer({antialias:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);
+scene.fog=new THREE.Fog(0x87ceeb,R*8,R*16-8);
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,300);
+camera.rotation.order='YXZ';
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
+const tex=new THREE.CanvasTexture(ac);
+tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;
+// lt = (skylight, blocklight, face shade * ambient occlusion), interpolated per vertex = smooth lighting
+const VS=`attribute vec3 lt;varying vec2 vUv;varying vec3 vL;
+#include <fog_pars_vertex>
+void main(){vUv=uv;vL=lt;vec4 mvPosition=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`;
+const FS=`uniform sampler2D map;uniform float uDay;uniform float uAlpha;varying vec2 vUv;varying vec3 vL;
+#include <fog_pars_fragment>
+void main(){vec4 t=texture2D(map,vUv);float b=max(vL.x*uDay,vL.y);b=0.04+0.96*pow(b,1.4);
+gl_FragColor=vec4(t.rgb*b*vL.z,uAlpha);
+#include <fog_fragment>
+}`;
+const UD={value:1};
+function mkMat(a){
+  const m=new THREE.ShaderMaterial({uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog]),
+    vertexShader:VS,fragmentShader:FS,fog:true,transparent:a<1,depthWrite:a>=1,side:a<1?THREE.DoubleSide:THREE.FrontSide});
+  m.uniforms.map={value:tex};m.uniforms.uAlpha={value:a};m.uniforms.uDay=UD;return m}
+const mat=mkMat(1),wmat=mkMat(.7);
+const outline=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.002,1.002,1.002)),
+  new THREE.LineBasicMaterial({color:0x000000}));
+scene.add(outline);
+const crack=new THREE.Mesh(new THREE.BoxGeometry(1.006,1.006,1.006),
+  new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,depthWrite:false}));
+crack.visible=false;crack.renderOrder=3;scene.add(crack);
+const sunM=new THREE.Mesh(new THREE.PlaneGeometry(24,24),new THREE.MeshBasicMaterial({color:0xfff2a0,fog:false}));
+const moonM=new THREE.Mesh(new THREE.PlaneGeometry(18,18),new THREE.MeshBasicMaterial({color:0xdde6ff,fog:false}));
+scene.add(sunM,moonM);
 
-  <script>
-    const cores = navigator.hardwareConcurrency || 4;
-    const ram = navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'Unknown';
-    const dpr = window.devicePixelRatio || 1;
+// ---------- audio (all synthesized, no files) ----------
+function initAudio(){
+  if(AC){if(AC.state==='suspended')AC.resume();return}
+  try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null;return}
+  master=AC.createGain();master.gain.value=.6;master.connect(AC.destination);
+  nbuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+  const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const dl=AC.createDelay(1);dl.delayTime.value=.42;
+  const fb=AC.createGain();fb.gain.value=.4;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+  mus=AC.createGain();mus.connect(master);mus.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(master)}
+function out(vol,pan,dest){
+  const g=AC.createGain();g.gain.value=vol;let n=g;
+  if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);n=p}
+  n.connect(dest||master);return g}
+function noise(f0,f1,q,dur,vol,pan,type){
+  if(!AC||muted)return;const t=AC.currentTime;
+  const s=AC.createBufferSource();s.buffer=nbuf;
+  const f=AC.createBiquadFilter();f.type=type||'lowpass';f.Q.value=q;
+  f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+  const g=out(vol,pan);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  s.connect(f);f.connect(g);s.start(t,Math.random()*.4);s.stop(t+dur+.02)}
+function tone(type,f0,f1,dur,vol,pan,vib,dest,att){
+  if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator();o.type=type;
+  o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  const g=out(.0001,pan,dest);g.gain.setValueAtTime(.0001,t);
+  g.gain.linearRampToValueAtTime(Math.max(.0001,vol),t+(att||.01));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=vib;lg.gain.value=f0*.05;
+    l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+.02)}
+  o.connect(g);o.start(t);o.stop(t+dur+.02)}
+const sfx={
+  blk(id,v,p,k){ // k: 0 break/place, 1 footstep, 2 mining tick
+    k=k||0;const d=[.16,.09,.07][k],vol=[.5,.16,.2][k]*(v||1);
+    if(id===3||id===8)noise(2400,500,1.3,d,vol,p,'bandpass');
+    else if(id===4)noise(6000,1500,.5,d*1.3,vol*.8,p,'highpass');
+    else if(id===5||id===7||id===10){noise(800,250,2,d,vol,p,'bandpass');tone('triangle',170,90,d,vol*.6,p)}
+    else if(id===6)noise(7000,3000,.5,d,vol*.6,p,'highpass');
+    else noise(1000,200,.8,d,vol,p,'lowpass')},
+  splash(){noise(1500,400,.7,.35,.4,0,'bandpass')},
+  land(imp){noise(300,80,1,.18,Math.min(.5,imp/40),0,'lowpass')},
+  hurt(){tone('sawtooth',320,110,.25,.3,0);noise(600,200,1,.12,.2,0,'bandpass')},
+  craft(){tone('triangle',520,880,.18,.2,0)},
+  toolbreak(){noise(3000,800,2,.25,.4,0,'bandpass');tone('square',200,60,.2,.15,0)},
+  mob(type,v,p){
+    if(type==='pig')tone('sawtooth',280,140,.25,.16*v,p,16);
+    else if(type==='sheep')tone('sawtooth',340,290,.5,.09*v,p,30);
+    else{tone('sawtooth',100,55,.8,.2*v,p,5);noise(500,200,1.5,.7,.1*v,p,'bandpass')}},
+  mobHit(type,v,p){
+    noise(700,150,1,.12,.4*v,p,'lowpass');
+    if(type==='zombie')tone('sawtooth',160,70,.3,.2*v,p);else tone('sawtooth',500,250,.2,.2*v,p,20)}};
+function spat(x,z){
+  const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz),v=Math.max(0,1-d/26);
+  return[v*v,d>.5?(dx*Math.cos(P.yaw)-dz*Math.sin(P.yaw))/d:0]}
+function music(dt){
+  if(!AC||muted)return;musicT-=dt;if(musicT>0)return;
+  musicT=4+Math.random()*9;
+  const sc=SF<.4?[196,220,246.9,293.7,329.6]:[261.6,293.7,329.6,392,440,523.3];
+  const n=1+(Math.random()*3|0);
+  for(let i=0;i<n;i++){const f=sc[Math.random()*sc.length|0]*(Math.random()<.2?2:1);
+    setTimeout(()=>tone('sine',f,f,3,.09,0,0,mus,.02),i*420)}}
+function caveAmb(dt){
+  caveT-=dt;if(caveT>0)return;
+  const L=getL(Math.floor(P.x),Math.floor(P.y+1.6),Math.floor(P.z));
+  if((L>>4)===0&&P.y<SEA+8){caveT=8+Math.random()*14;noise(120,60,1,2.5,.25,0,'lowpass');tone('sine',55,45,3,.08,0)}
+  else caveT=3}
 
-    document.getElementById('deviceSpecs').innerHTML = `
-      <div class="spec-box"><span class="spec-label">Logical Cores</span><strong>${cores} Threads</strong></div>
-      <div class="spec-box"><span class="spec-label">Reported RAM</span><strong>${ram}</strong></div>
-      <div class="spec-box"><span class="spec-label">Pixel Ratio</span><strong>${dpr.toFixed(2)}x</strong></div>
-      <div class="spec-box"><span class="spec-label">Resolution</span><strong>${screen.width}×${screen.height}</strong></div>
-    `;
+// ---------- world ----------
+const chunks=new Map(),dirty=new Set(),key=(x,z)=>x*65536+z,ek=(x,z)=>x+','+z;
+function gen(cx,cz){
+  const d=new Uint8Array(CS*CS*H);let my=SEA+1;
+  for(let lz=0;lz<CS;lz++)for(let lx=0;lx<CS;lx++){
+    const wx=cx*CS+lx,wz=cz*CS+lz,h=height(wx,wz);my=Math.max(my,h+6);
+    for(let y=0;y<=h;y++){
+      let b;if(y==h)b=h<=SEA+1?4:h>40?3:1;else if(y>h-4)b=h<=SEA+1?4:2;else b=3;
+      if(b===3&&y>2&&y<h-3&&cave(wx,y,wz))continue;
+      d[lx+CS*(lz+CS*y)]=b}
+    for(let y=h+1;y<=SEA;y++)d[lx+CS*(lz+CS*y)]=9;
+    for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){
+      const tx=wx+dx,tz=wz+dz;if(!isTree(tx,tz))continue;const th=height(tx,tz);
+      for(let y=th+1;y<=th+5&&y<H;y++){
+        let b=0;
+        if(dx==0&&dz==0&&y<=th+4)b=5;
+        else if(y>=th+3){const r=y==th+5?1:2;
+          if(Math.abs(dx)<=r&&Math.abs(dz)<=r&&!(r==2&&Math.abs(dx)==2&&Math.abs(dz)==2))b=6}
+        const i=lx+CS*(lz+CS*y);if(b&&!d[i])d[i]=b}}
+  }
+  const e=edits[ek(cx,cz)];
+  if(e)for(const i in e){d[i]=e[i];const y=(i/(CS*CS))|0;if(y>my)my=y}
+  return{cx,cz,d,l:new Uint8Array(CS*CS*H),top:null,my:Math.min(my,H-1),mesh:null,wmesh:null};
+}
+function get(x,y,z){
+  if(y<0)return 1;if(y>=H)return 0;
+  const c=chunks.get(key(x>>4,z>>4));if(!c)return 1;
+  return c.d[(x&15)+CS*((z&15)+CS*y)]}
+function getL(x,y,z){
+  if(y>=H)return 240;if(y<0)return 0;
+  const c=chunks.get(key(x>>4,z>>4));return c?c.l[(x&15)+CS*((z&15)+CS*y)]:0}
 
-    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-    const statusEl = document.getElementById('statusText');
-    const barEl = document.getElementById('progressBar');
+// ---------- lighting (sky light + block light, 0-15, flood fill) ----------
+const touched=new Set();
+function flush(skip,expand){
+  for(const c of touched){
+    if(c!==skip)dirty.add(c);
+    if(expand)for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+      const n=chunks.get(key(c.cx+dx,c.cz+dz));if(n&&n!==skip)dirty.add(n)}}
+  touched.clear()}
+function ch(x,y,z,s){
+  if(y>=H)return s?15:0;if(y<0)return 0;
+  const c=chunks.get(key(x>>4,z>>4));if(!c)return 0;
+  return(c.l[(x&15)+CS*((z&15)+CS*y)]>>s)&15}
+function setCh(x,y,z,s,v){
+  if(y<0||y>=H)return;
+  const c=chunks.get(key(x>>4,z>>4));if(!c)return;
+  const i=(x&15)+CS*((z&15)+CS*y);
+  c.l[i]=s?(c.l[i]&15)|(v<<4):(c.l[i]&240)|v;touched.add(c)}
+function addBFS(q,s){
+  for(let h=0;h<q.length;h+=3){
+    const x=q[h],y=q[h+1],z=q[h+2],v=ch(x,y,z,s);
+    if(v<2&&!(s===4&&v===15))continue;
+    for(const d of DIRS){
+      const nx=x+d[0],ny=y+d[1],nz=z+d[2];
+      if(ny<0||ny>=H)continue;
+      const c=chunks.get(key(nx>>4,nz>>4));if(!c)continue;
+      const i=(nx&15)+CS*((nz&15)+CS*ny);
+      if(solid(c.d[i]))continue;
+      const nv=(s===4&&d[1]===-1&&v===15)?15:v-1;
+      if(((c.l[i]>>s)&15)<nv){
+        c.l[i]=s?(c.l[i]&15)|(nv<<4):(c.l[i]&240)|nv;touched.add(c);q.push(nx,ny,nz)}}}}
+function remBFS(q,s,aq){
+  for(let h=0;h<q.length;h+=4){
+    const x=q[h],y=q[h+1],z=q[h+2],val=q[h+3];
+    for(const d of DIRS){
+      const nx=x+d[0],ny=y+d[1],nz=z+d[2];
+      if(ny<0||ny>=H)continue;
+      const c=chunks.get(key(nx>>4,nz>>4));if(!c)continue;
+      const i=(nx&15)+CS*((nz&15)+CS*ny),nv=(c.l[i]>>s)&15;
+      if(!nv)continue;
+      if(nv<val||(s===4&&d[1]===-1&&val===15)){
+        c.l[i]=s?c.l[i]&15:c.l[i]&240;touched.add(c);q.push(nx,ny,nz,nv)}
+      else aq.push(nx,ny,nz)}}}
+function initLight(c){
+  const ox=c.cx*CS,oz=c.cz*CS,top=new Int16Array(CS*CS);c.top=top;
+  for(let z=0;z<CS;z++)for(let x=0;x<CS;x++){
+    let y=H-1;
+    for(;y>=0;y--){const i=x+CS*(z+CS*y);if(solid(c.d[i]))break;c.l[i]=240}
+    top[x+CS*z]=y}
+  const sq=[],bq=[];
+  for(let z=0;z<CS;z++)for(let x=0;x<CS;x++){
+    const t=top[x+CS*z];let nt=t;
+    for(const[dx,dz]of HD){
+      const X=x+dx,Z=z+dz;let v;
+      if(X>=0&&X<CS&&Z>=0&&Z<CS)v=top[X+CS*Z];
+      else{const n=chunks.get(key(c.cx+(X<0?-1:X>=CS?1:0),c.cz+(Z<0?-1:Z>=CS?1:0)));
+        v=n&&n.top?n.top[((X+CS)%CS)+CS*((Z+CS)%CS)]:-1}
+      if(v>nt)nt=v}
+    for(let y=t+1;y<=nt&&y<H;y++)sq.push(ox+x,y,oz+z)}
+  const e=edits[ek(c.cx,c.cz)];
+  if(e)for(const k in e)if(e[k]===10){
+    const i=+k,lx=i%CS,lz=((i/CS)|0)%CS,y=(i/(CS*CS))|0;
+    c.l[i]|=14;bq.push(ox+lx,y,oz+lz)}
+  for(const[dx,dz]of HD){
+    const n=chunks.get(key(c.cx+dx,c.cz+dz));if(!n)continue;
+    for(let y=0;y<H;y++)for(let k=0;k<CS;k++){
+      const lx=dx?(dx>0?0:15):k,lz=dz?(dz>0?0:15):k,v=n.l[lx+CS*(lz+CS*y)];
+      if(v&240)sq.push(n.cx*CS+lx,y,n.cz*CS+lz);
+      if(v&15)bq.push(n.cx*CS+lx,y,n.cz*CS+lz)}}
+  addBFS(sq,4);addBFS(bq,0)}
+function relight(x,y,z,ob,nb){
+  const oo=solid(ob),no=solid(nb);
+  for(const s of[4,0]){
+    const aq=[],v=ch(x,y,z,s);
+    if(no||(s===0&&ob===10&&nb!==10)){if(v){setCh(x,y,z,s,0);remBFS([x,y,z,v],s,aq)}}
+    if(oo&&!no)for(const d of DIRS)aq.push(x+d[0],y+d[1],z+d[2]);
+    if(s===0&&nb===10){setCh(x,y,z,0,14);aq.push(x,y,z)}
+    addBFS(aq,s)}}
 
-    function setProgress(pct, text) {
-      barEl.style.width = `${pct}%`;
-      statusEl.textContent = text;
-    }
+// ---------- meshing (smooth lighting + ambient occlusion) ----------
+const F=[
+ {n:[-1,0,0],s:1,l:.8,c:[[0,1,0,0,1],[0,0,0,0,0],[0,1,1,1,1],[0,0,1,1,0]]},
+ {n:[1,0,0],s:1,l:.8,c:[[1,1,1,0,1],[1,0,1,0,0],[1,1,0,1,1],[1,0,0,1,0]]},
+ {n:[0,-1,0],s:2,l:.5,c:[[1,0,1,1,0],[0,0,1,0,0],[1,0,0,1,1],[0,0,0,0,1]]},
+ {n:[0,1,0],s:0,l:1,c:[[0,1,1,1,1],[1,1,1,0,1],[0,1,0,1,0],[1,1,0,0,0]]},
+ {n:[0,0,-1],s:1,l:.65,c:[[1,0,0,0,0],[0,0,0,1,0],[1,1,0,0,1],[0,1,0,1,1]]},
+ {n:[0,0,1],s:1,l:.65,c:[[0,0,1,0,0],[1,0,1,1,0],[0,1,1,0,1],[1,1,1,1,1]]}];
+const AOF=[1,.84,.68,.52],BR=[0,0,0,0];
+function mkGeo(a){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a.P),3));
+  g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(a.U),2));
+  g.setAttribute('lt',new THREE.BufferAttribute(new Float32Array(a.C),3));
+  g.setIndex(a.I);return g}
+function putMesh(c,k,material,a,ox,oz,order){
+  if(!a.P.length){if(c[k])c[k].visible=false;return}
+  const g=mkGeo(a);
+  if(c[k]){c[k].geometry.dispose();c[k].geometry=g;c[k].visible=true}
+  else{const m=new THREE.Mesh(g,material);m.position.set(ox,0,oz);m.renderOrder=order;scene.add(m);c[k]=m}}
+function rebuild(c){
+  const S={P:[],U:[],C:[],I:[]},W={P:[],U:[],C:[],I:[]},ox=c.cx*CS,oz=c.cz*CS,w=1/NT;
+  const ins=(x,y,z)=>x>=0&&x<CS&&z>=0&&z<CS&&y>=0&&y<H;
+  const at=(x,y,z)=>ins(x,y,z)?c.d[x+CS*(z+CS*y)]:get(ox+x,y,oz+z);
+  const lg=(x,y,z)=>ins(x,y,z)?c.l[x+CS*(z+CS*y)]:getL(ox+x,y,oz+z);
+  let sk=0,bk=0,cn=0;
+  const add=(x,y,z)=>{if(solid(at(x,y,z)))return;const L=lg(x,y,z);sk+=L>>4;bk+=L&15;cn++};
+  for(let y=0;y<=c.my;y++)for(let z=0;z<CS;z++)for(let x=0;x<CS;x++){
+    const b=c.d[x+CS*(z+CS*y)];if(!b)continue;
+    if(b===10){ // torch: small box, always full bright
+      const lo=.4375,hi=.5625;
+      for(const f of F){const n0=S.P.length/3;
+        for(const v of f.c){
+          S.P.push(x+lo+(hi-lo)*v[0],y+.625*v[1],z+lo+(hi-lo)*v[2]);
+          S.U.push((11+.02+v[3]*.96)*w,.02+v[4]*.96);S.C.push(0,1,f.l)}
+        S.I.push(n0,n0+1,n0+2,n0+2,n0+1,n0+3)}
+      continue}
+    const wat=isW(b),t=BLOCKS[b],A=wat?W:S;
+    const hgt=(wat&&at(x,y+1,z)===0)?.12+.76*lvl(b)/8:1;
+    for(const f of F){
+      const nx=x+f.n[0],ny=y+f.n[1],nz=z+f.n[2],nb=at(nx,ny,nz);
+      if(wat?(nb!==0&&nb!==10):solid(nb))continue;
+      const tile=t[f.s],n0=A.P.length/3;
+      const ax=f.n[0]?0:f.n[1]?1:2,t1=(ax+1)%3,t2=(ax+2)%3;
+      for(let k=0;k<4;k++){
+        const v=f.c[k];
+        const a1x=t1===0?(v[0]?1:-1):0,a1y=t1===1?(v[1]?1:-1):0,a1z=t1===2?(v[2]?1:-1):0;
+        const a2x=t2===0?(v[0]?1:-1):0,a2y=t2===1?(v[1]?1:-1):0,a2z=t2===2?(v[2]?1:-1):0;
+        const s1=solid(at(nx+a1x,ny+a1y,nz+a1z))?1:0,s2=solid(at(nx+a2x,ny+a2y,nz+a2z))?1:0,
+              sc=solid(at(nx+a1x+a2x,ny+a1y+a2y,nz+a1z+a2z))?1:0;
+        sk=0;bk=0;cn=0;
+        add(nx,ny,nz);
+        if(!s1)add(nx+a1x,ny+a1y,nz+a1z);
+        if(!s2)add(nx+a2x,ny+a2y,nz+a2z);
+        if(!(s1&&s2)&&!sc)add(nx+a1x+a2x,ny+a1y+a2y,nz+a1z+a2z);
+        if(cn){sk/=cn;bk/=cn}
+        const sh=f.l*AOF[(s1&&s2)?3:s1+s2+sc];
+        A.P.push(x+v[0],y+v[1]*hgt,z+v[2]);
+        A.U.push((tile+.02+v[3]*.96)*w,.02+v[4]*.96);
+        A.C.push(sk/15,bk/15,sh);
+        BR[k]=Math.max(sk*.9,bk)/15*sh}
+      if(BR[0]+BR[3]>BR[1]+BR[2])A.I.push(n0,n0+1,n0+3,n0,n0+3,n0+2);
+      else A.I.push(n0,n0+1,n0+2,n0+2,n0+1,n0+3)}
+  }
+  putMesh(c,'mesh',mat,S,ox,oz,0);
+  putMesh(c,'wmesh',wmat,W,ox,oz,1);
+}
 
-    // 1. Single-Core CPU: Prime Sieve + Trig Loop
-    function runSingleCore() {
-      const limit = 250000;
-      const t0 = performance.now();
-      let ops = 0;
+// ---------- water flow ----------
+const act=new Set();
+function actAround(x,y,z){for(const d of DIRS)act.add((x+d[0])+','+(y+d[1])+','+(z+d[2]));act.add(x+','+y+','+z)}
+function setW(x,y,z,v){
+  if(y<0||y>=H)return false;
+  const c=chunks.get(key(x>>4,z>>4));if(!c)return false;
+  const lx=x&15,lz=z&15;c.d[lx+CS*(lz+CS*y)]=v;if(y>c.my)c.my=y;dirty.add(c);
+  for(const[dx,dz]of HD){
+    if((dx<0&&lx==0)||(dx>0&&lx==15)||(dz<0&&lz==0)||(dz>0&&lz==15)){
+      const n=chunks.get(key(c.cx+dx,c.cz+dz));if(n)dirty.add(n)}}
+  return true}
+function flowCell(x,y,z){
+  const b=get(x,y,z);if(!isW(b))return;
+  const L=lvl(b),up=get(x,y+1,z);
+  if(b!==9){
+    let sup=isW(up);
+    if(!sup)for(const[dx,dz]of HD){const n=get(x+dx,y,z+dz);if(isW(n)&&lvl(n)>L){sup=true;break}}
+    if(!sup){setW(x,y,z,0);actAround(x,y,z);return}}
+  const bl=get(x,y-1,z);
+  if(bl===0){if(setW(x,y-1,z,26))actAround(x,y-1,z);return}
+  if(bl!==9&&isW(bl)&&lvl(bl)<7){setW(x,y-1,z,26);actAround(x,y-1,z)}
+  if(L>1&&(b===9||!isW(up)||solid(bl))){
+    for(const[dx,dz]of HD){
+      const nx=x+dx,nz=z+dz,n=get(nx,y,nz);
+      if(n===0||(n!==9&&isW(n)&&lvl(n)<L-1)){if(setW(nx,y,nz,18+L))actAround(nx,y,nz)}}}}
+function flowTick(){
+  let n=0;
+  for(const k of act){
+    act.delete(k);const p=k.split(',');flowCell(+p[0],+p[1],+p[2]);
+    if(++n>=250)break}}
 
-      for (let run = 0; run < 4; run++) {
-        const sieve = new Uint8Array(limit);
-        for (let i = 2; i * i < limit; i++) {
-          if (!sieve[i]) {
-            for (let j = i * i; j < limit; j += i) sieve[j] = 1;
-          }
-        }
-        let acc = 0;
-        for (let k = 1; k <= 300000; k++) {
-          acc += Math.sin(k * 0.001) * Math.cos(k * 0.002);
-        }
-        ops += acc > -9999999 ? 1 : 0;
-      }
+// ---------- chunks ----------
+function addChunk(cx,cz){
+  const c=gen(cx,cz);chunks.set(key(cx,cz),c);initLight(c);dirty.add(c);
+  for(const[dx,dz]of HD){const n=chunks.get(key(cx+dx,cz+dz));if(n)dirty.add(n)}
+  flush(null,false);
+  const e=edits[ek(cx,cz)];
+  if(e)for(const k in e)if(e[k]===0||e[k]===9){
+    const i=+k;actAround(cx*CS+i%CS,(i/(CS*CS))|0,cz*CS+(((i/CS)|0)%CS))}
+  return c}
+function setBlock(x,y,z,v){
+  if(y<0||y>=H)return;
+  const c=chunks.get(key(x>>4,z>>4));if(!c)return;
+  const lx=x&15,lz=z&15,idx=lx+CS*(lz+CS*y),old=c.d[idx];
+  c.d[idx]=v;
+  const k=ek(c.cx,c.cz);(edits[k]||(edits[k]={}))[idx]=v;
+  if(y>c.my)c.my=y;
+  relight(x,y,z,old,v);actAround(x,y,z);
+  rebuild(c);
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+    if(!dx&&!dz)continue;
+    const okx=dx===0||(dx<0&&lx===0)||(dx>0&&lx===15),okz=dz===0||(dz<0&&lz===0)||(dz>0&&lz===15);
+    if(okx&&okz){const n=chunks.get(key(c.cx+dx,c.cz+dz));if(n)dirty.add(n)}}
+  flush(c,true)}
 
-      const elapsed = performance.now() - t0;
-      const score = Math.round(450000 / Math.max(elapsed, 1));
-      return { metric: `${elapsed.toFixed(0)} ms`, score };
-    }
+// ---------- saving ----------
+function save(){
+  if(noSave)return;
+  try{localStorage.setItem(SAVE,JSON.stringify({e:edits,p:[P.x,P.y,P.z,P.yaw,P.pitch],t:tod,i:inv,k:tools,u:dur,c:creative?1:0}))}catch(e){}}
+setInterval(save,5000);
+addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 
-    // 2. Multi-Core CPU: Inline Blob Web Workers
-    function runMultiCore() {
-      return new Promise((resolve) => {
-        const workerCode = `
-          self.onmessage = function(e) {
-            const iters = e.data;
-            let sum = 0;
-            for (let i = 1; i <= iters; i++) {
-              sum += Math.sqrt(i) * Math.tan(i % 90);
-            }
-            self.postMessage(sum);
-          };
-        `;
-        const blob = new Blob([workerCode], { type: 'application/javascript' });
-        const url = URL.createObjectURL(blob);
-        const perWorkerIters = 2500000;
-        let finished = 0;
-        const t0 = performance.now();
+// ---------- player ----------
+const P={x:8.5,y:60,z:8.5,vx:0,vy:0,vz:0,ground:false,fly:false,yaw:0,pitch:0,hp:20,sw:false};
+function hit(px,py,pz,w=.3,h=1.8){
+  for(let x=Math.floor(px-w);x<=Math.floor(px+w-1e-4);x++)
+  for(let y=Math.floor(py);y<=Math.floor(py+h-1e-4);y++)
+  for(let z=Math.floor(pz-w);z<=Math.floor(pz+w-1e-4);z++)
+    if(solid(get(x,y,z)))return true;
+  return false}
+const keys={};let sel=0,locked=false,queue=[],lastC='',regen=0;
+const hurtEl=document.getElementById('hurt');
+function hurt(n){
+  P.hp-=n;regen=-3;hurtEl.style.opacity=.45;setTimeout(()=>hurtEl.style.opacity=0,130);sfx.hurt();
+  if(P.hp<=0){
+    P.hp=20;P.x=P.z=8.5;P.y=Math.max(height(8,8),SEA)+2;P.vy=0;
+    for(let i=mobs.length-1;i>=0;i--)if(mobs[i].h){scene.remove(mobs[i].g);mobs.splice(i,1)}}}
+function step(dt){
+  const f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+  const sw=!P.fly&&isW(get(Math.floor(P.x),Math.floor(P.y+.9),Math.floor(P.z)));P.sw=sw;
+  const sp=(P.fly?(keys.ShiftLeft?18:10):(keys.ShiftLeft?7:4.5))*(sw?.6:1);
+  let dx=-Math.sin(P.yaw)*f+Math.cos(P.yaw)*s,dz=-Math.cos(P.yaw)*f-Math.sin(P.yaw)*s;
+  const l=Math.hypot(dx,dz);if(l>0){dx/=l;dz/=l}
+  P.vx=dx*sp;P.vz=dz*sp;
+  if(P.fly)P.vy=((keys.Space?1:0)-(keys.KeyC?1:0))*sp;
+  else if(sw)P.vy=keys.Space?3.5:Math.max(P.vy-8*dt,-2.5);
+  else{P.vy=Math.max(P.vy-28*dt,-50);if(keys.Space&&P.ground)P.vy=9}
+  P.ground=false;let bl=false;
+  let n=P.x+P.vx*dt;if(!hit(n,P.y,P.z))P.x=n;else bl=true;
+  n=P.z+P.vz*dt;if(!hit(P.x,P.y,n))P.z=n;else bl=true;
+  if(sw&&bl&&keys.Space)P.vy=8;
+  n=P.y+P.vy*dt;
+  if(!hit(P.x,n,P.z))P.y=n;
+  else{
+    if(P.vy<0){P.ground=true;const imp=-P.vy;
+      if(!sw&&!P.fly){if(imp>9)sfx.land(imp);const dm=Math.floor((imp-13)/2.5);if(dm>0&&!creative)hurt(dm)}}
+    P.vy=0}
+  if(P.y<-20){P.y=Math.max(height(8,8),SEA)+2;P.x=P.z=8.5;P.vy=0}
+}
+function cast(max=6){
+  const o=camera.position,d=new THREE.Vector3();camera.getWorldDirection(d);
+  let x=Math.floor(o.x),y=Math.floor(o.y),z=Math.floor(o.z);
+  const sx=Math.sign(d.x),sy=Math.sign(d.y),sz=Math.sign(d.z);
+  const tdx=d.x?Math.abs(1/d.x):Infinity,tdy=d.y?Math.abs(1/d.y):Infinity,tdz=d.z?Math.abs(1/d.z):Infinity;
+  let tx=d.x?(d.x>0?x+1-o.x:o.x-x)*tdx:Infinity,
+      ty=d.y?(d.y>0?y+1-o.y:o.y-y)*tdy:Infinity,
+      tz=d.z?(d.z>0?z+1-o.z:o.z-z)*tdz:Infinity;
+  let nx=0,ny=0,nz=0,t=0;
+  while(t<=max){
+    if(tgt(get(x,y,z)))return{x,y,z,nx,ny,nz,t};
+    if(tx<ty&&tx<tz){x+=sx;t=tx;tx+=tdx;nx=-sx;ny=0;nz=0}
+    else if(ty<tz){y+=sy;t=ty;ty+=tdy;nx=0;ny=-sy;nz=0}
+    else{z+=sz;t=tz;tz+=tdz;nx=0;ny=0;nz=-sz}
+  }
+  return null}
+function overlapsPlayer(bx,by,bz){
+  return bx+1>P.x-.3&&bx<P.x+.3&&by+1>P.y&&by<P.y+1.8&&bz+1>P.z-.3&&bz<P.z+.3}
 
-        for (let w = 0; w < cores; w++) {
-          const worker = new Worker(url);
-          worker.onmessage = () => {
-            worker.terminate();
-            finished++;
-            if (finished === cores) {
-              URL.revokeObjectURL(url);
-              const elapsed = performance.now() - t0;
-              const totalOps = (cores * perWorkerIters) / 1e6;
-              const mops = (totalOps / (elapsed / 1000)).toFixed(1);
-              const score = Math.round((cores * 220000) / Math.max(elapsed, 1));
-              resolve({ metric: `${mops} Mops/s`, score });
-            }
-          };
-          worker.postMessage(perWorkerIters);
-        }
-      });
-    }
+// ---------- inventory / mining / crafting ----------
+let slots=[];
+function give(id,n=1){inv[id]=(inv[id]||0)+n;updHotbar()}
+function useTool(){
+  const t=tier();if(!t||creative)return;
+  if(!dur[t])dur[t]=PMAX[t];
+  if(--dur[t]<=0){tools[t]--;dur[t]=0;sfx.toolbreak()}}
+function breakBlock(x,y,z,id){
+  setBlock(x,y,z,0);sfx.blk(id,1,0,0);
+  if(creative)return;
+  if(!NEEDP[id]||tier())give(id);
+  useTool()}
+function mineTick(dt){
+  if(!locked||!mouseL){mine=null;crack.visible=false;return}
+  const h=cast();
+  if(!h||h.y<=0){mine=null;crack.visible=false;return}
+  if(!mine||mine.x!==h.x||mine.y!==h.y||mine.z!==h.z)mine={x:h.x,y:h.y,z:h.z,p:0,s:0};
+  const id=get(h.x,h.y,h.z),tr=tier();
+  let T=creative?.12:(HARD[id]||1)/PMULT[tr];
+  if(!creative&&NEEDP[id]&&!tr)T*=4;
+  mine.p+=dt/T;mine.s-=dt;
+  if(mine.s<=0&&!creative){mine.s=.25;sfx.blk(id,1,0,2)}
+  crack.visible=true;crack.position.set(h.x+.5,h.y+.5,h.z+.5);crack.material.opacity=Math.min(.55,mine.p*.55);
+  if(mine.p>=1){breakBlock(h.x,h.y,h.z,id);mine=null;crack.visible=false}}
+function craft(r){
+  const ok=creative||Object.entries(r.c).every(([id,n])=>(inv[id]||0)>=n);
+  if(!ok)return;
+  if(!creative)for(const id in r.c)inv[id]-=r.c[id];
+  if(r.t)tools[r.t]=(tools[r.t]||0)+1;
+  else for(const id in r.o)inv[id]=(inv[id]||0)+r.o[id];
+  sfx.craft();updHotbar();renderInv()}
+const icon=(id,s)=>`<span class="ic" style="display:inline-block;width:${s}px;height:${s}px;background-size:${NT*s}px ${s}px;background-position:-${BLOCKS[id][1]*s}px 0"></span>`;
+const panel=document.getElementById('inv');
+function renderInv(){
+  let h='';
+  for(let id=1;id<=10;id++){
+    if(id===9&&!creative)continue;
+    const n=creative?'∞':(inv[id]||0);
+    h+=`<div class="it" style="opacity:${n?1:.35}">${icon(id,32)}<b>${n}</b><small>${NAMES[id]}</small></div>`}
+  h+=`<div class="it"><b>🪓</b><b>${tools[1]||0}/${tools[2]||0}</b><small>Wood/Stone pickaxe</small></div>`;
+  document.getElementById('items').innerHTML=h;
+  document.getElementById('rec').innerHTML=RECIPES.map((r,i)=>{
+    const can=creative||Object.entries(r.c).every(([id,n])=>(inv[id]||0)>=n);
+    return `<button data-r="${i}" ${can?'':'disabled'}>${r.n}<br><small>${Object.entries(r.c).map(([id,n])=>n+' '+NAMES[id]).join(', ')}</small></button>`}).join('');
+  document.getElementById('cbtn').textContent='Mode: '+(creative?'Creative':'Survival')+' (G)'}
+panel.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='closeInv'){closeInv();return}
+  if(b.id==='cbtn'){creative=!creative;updHotbar();renderInv();return}
+  const r=RECIPES[+b.dataset.r];if(r)craft(r)};
+function openInv(){invOpen=true;renderInv();panel.style.display='flex';if(document.pointerLockElement)document.exitPointerLock()}
+function closeInv(){invOpen=false;panel.style.display='none';try{renderer.domElement.requestPointerLock()}catch(e){}}
 
-    // 3. RAM Bandwidth & TypedArray Throughput
-    function runMemoryTest() {
-      const elements = 8 * 1024 * 1024; // 64 MB Float64Array
-      const a = new Float64Array(elements);
-      const b = new Float64Array(elements);
-      for (let i = 0; i < elements; i += 64) a[i] = i * 0.5;
+// ---------- mobs ----------
+const mobs=[];
+const defs={
+  pig:{body:0xf0a0a8,head:0xf4b4ba,nose:0xd9808a,leg:0xe8939b},
+  sheep:{body:0xeeeeee,head:0xb9a58a,nose:0x9d8a72,leg:0xb9a58a},
+  zombie:{body:0x2f6fa8,head:0x6aa35a,arm:0x6aa35a,leg:0x2b3a8c}};
+const gc={};
+const BG=(w,h,d)=>gc[w+','+h+','+d]||(gc[w+','+h+','+d]=new THREE.BoxGeometry(w,h,d));
+const legG=new THREE.BoxGeometry(.2,.35,.2).translate(0,-.175,0);
+const zlegG=new THREE.BoxGeometry(.24,.7,.24).translate(0,-.35,0);
+const armG=new THREE.BoxGeometry(.22,.7,.22).translate(0,-.35,0);
+function box(w,h,d,mt,x,y,z){const m=new THREE.Mesh(BG(w,h,d),mt);m.position.set(x,y,z);return m}
+function makeMob(type,x,y,z){
+  const g=new THREE.Group(),legs=[],cols=[],hostile=type==='zombie';
+  const mt=k=>{const m=new THREE.MeshBasicMaterial({color:defs[type][k]});cols.push({m,b:new THREE.Color(defs[type][k])});return m};
+  if(!hostile){
+    g.add(box(.6,.5,.95,mt('body'),0,.6,0));
+    g.add(box(.45,.42,.42,mt('head'),0,.75,-.62));
+    g.add(box(.25,.18,.1,mt('nose'),0,.68,-.86));
+    for(const[lx,lz]of[[-.2,-.3],[.2,-.3],[-.2,.3],[.2,.3]]){
+      const l=new THREE.Mesh(legG,mt('leg'));l.position.set(lx,.38,lz);g.add(l);legs.push(l)}
+  }else{
+    g.add(box(.5,.7,.28,mt('body'),0,1.05,0));
+    g.add(box(.45,.45,.45,mt('head'),0,1.625,0));
+    for(const sx of[-1,1]){
+      const a=new THREE.Mesh(armG,mt('arm'));a.position.set(sx*.375,1.4,0);a.rotation.x=1.45;g.add(a);
+      const l=new THREE.Mesh(zlegG,mt('leg'));l.position.set(sx*.125,.7,0);g.add(l);legs.push(l)}
+  }
+  scene.add(g);
+  mobs.push({g,legs,cols,type,x,y,z,vy:0,yaw:Math.random()*6.283,timer:1,moving:false,fast:false,
+    hp:hostile?6:3,ph:0,ground:false,bump:0,h:hostile,w:hostile?.3:.35,hh:hostile?1.85:.9,
+    cy:hostile?.9:.5,r2:hostile?.4:.25,cd:1,kb:0,kx:0,kz:0,sn:Math.random()*5})
+}
+function updMob(m,dt){
+  const fx=Math.floor(m.x),fz=Math.floor(m.z);
+  if(!chunks.has(key(fx>>4,fz>>4)))return;
+  const inW=isW(get(fx,Math.floor(m.y+.3),fz));
+  const dx=P.x-m.x,dz=P.z-m.z,d=Math.hypot(dx,dz);
+  let sp=0,vx=0,vz=0;
+  if(m.h&&m.kb>0){m.kb-=dt;vx=m.kx*5;vz=m.kz*5}
+  else{
+    if(m.h&&d<28){m.yaw=Math.atan2(-dx,-dz);sp=d>.8?2.8:0}
+    else{m.timer-=dt;if(m.timer<=0){m.timer=2+Math.random()*4;m.moving=Math.random()<.6;m.fast=false;m.yaw=Math.random()*6.283}
+      sp=m.moving?(m.fast?3.2:1.1):0}
+    vx=-Math.sin(m.yaw)*sp;vz=-Math.cos(m.yaw)*sp}
+  if(inW)m.vy=1.3;else m.vy=Math.max(m.vy-28*dt,-40);
+  m.ground=false;let bl=false;
+  let n=m.x+vx*dt;if(!hit(n,m.y,m.z,m.w,m.hh))m.x=n;else bl=true;
+  n=m.z+vz*dt;if(!hit(m.x,m.y,n,m.w,m.hh))m.z=n;else bl=true;
+  n=m.y+m.vy*dt;
+  if(!hit(m.x,n,m.z,m.w,m.hh))m.y=n;else{if(m.vy<0)m.ground=true;m.vy=0}
+  if(bl){if(m.ground)m.vy=8;m.bump+=dt;if(m.bump>1&&!m.h){m.timer=0;m.bump=0}}else m.bump=0;
+  m.ph+=sp*dt*4;
+  const sw=sp>0?Math.sin(m.ph)*.6:0;
+  m.legs.forEach((l,i)=>l.rotation.x=sw*[1,-1,-1,1][i]);
+  m.g.position.set(m.x,m.y,m.z);m.g.rotation.y=m.yaw;
+  m.sn-=dt;
+  if(m.sn<=0){m.sn=m.h?3+Math.random()*4:6+Math.random()*10;
+    if(d<24){const[v,p]=spat(m.x,m.z);sfx.mob(m.type,v,p)}}
+  const L=getL(fx,Math.floor(m.y+1),fz);
+  if(m.h){
+    m.cd-=dt;
+    if(d<1.1&&Math.abs(P.y-m.y)<1.6&&m.cd<=0){m.cd=1;hurt(3)}
+    if((L>>4)===15&&SF>.85&&!inW)m.hp-=dt;
+  }
+  const b=Math.max(((L>>4)/15)*UD.value,(L&15)/15),f=Math.max(.25,.04+.96*Math.pow(b,1.4));
+  for(const o of m.cols)o.m.color.copy(o.b).multiplyScalar(f);
+}
+function trySpawn(){
+  const a=Math.random()*6.283,d=18+Math.random()*24;
+  const x=Math.floor(P.x+Math.cos(a)*d),z=Math.floor(P.z+Math.sin(a)*d);
+  if(!chunks.has(key(x>>4,z>>4)))return;
+  for(let y=H-1;y>0;y--){
+    const b=get(x,y,z);
+    if(b){if(b===1&&!get(x,y+1,z))makeMob(Math.random()<.5?'pig':'sheep',x+.5,y+1,z+.5);return}}
+}
+function trySpawnHostile(){
+  for(let n=0;n<6;n++){
+    const a=Math.random()*6.283,d=14+Math.random()*20;
+    const x=Math.floor(P.x+Math.cos(a)*d),z=Math.floor(P.z+Math.sin(a)*d);
+    if(!chunks.has(key(x>>4,z>>4)))continue;
+    let y;
+    if(n===0){y=H-1;while(y>0&&!get(x,y,z))y--;y++}
+    else{y=2+Math.floor(Math.random()*(H-6));while(y>1&&get(x,y-1,z)===0)y--}
+    if(get(x,y,z)!==0||get(x,y+1,z)!==0||!solid(get(x,y-1,z)))continue;
+    if(Math.hypot(x+.5-P.x,y-P.y,z+.5-P.z)<12)continue;
+    const L=getL(x,y,z);
+    if(Math.max(((L>>4)/15)*SF,(L&15)/15)>=.4)continue;
+    makeMob('zombie',x+.5,y,z+.5);return}
+}
+function pickMob(maxT){
+  const o=camera.position,d=new THREE.Vector3();camera.getWorldDirection(d);
+  let best=null,bt=maxT;
+  for(const m of mobs){
+    const vx=m.x-o.x,vy=m.y+m.cy-o.y,vz=m.z-o.z,t=vx*d.x+vy*d.y+vz*d.z;
+    if(t<0||t>bt)continue;
+    const px=vx-d.x*t,py=vy-d.y*t,pz=vz-d.z*t;
+    if(px*px+py*py+pz*pz<m.r2){best=m;bt=t}}
+  return best?{m:best,t:bt}:null}
+function hitMob(m){
+  const[v,p]=spat(m.x,m.z);sfx.mobHit(m.type,Math.max(v,.5),p);
+  m.hp-=1+tier();
+  if(m.hp<=0){scene.remove(m.g);mobs.splice(mobs.indexOf(m),1);return}
+  if(m.h){const ax=m.x-P.x,az=m.z-P.z,d=Math.hypot(ax,az)||1;m.kb=.25;m.kx=ax/d;m.kz=az/d;if(m.ground)m.vy=5}
+  else{m.yaw=Math.atan2(-(m.x-P.x),-(m.z-P.z));m.moving=true;m.fast=true;m.timer=2.5;if(m.ground)m.vy=6}}
 
-      const t0 = performance.now();
-      const passes = 6;
-      for (let p = 0; p < passes; p++) {
-        b.set(a);
-        for (let i = 0; i < elements; i += 16) {
-          a[i] = b[i] + 1.25;
-        }
-      }
-      const elapsed = performance.now() - t0;
-      // Approximate MB transferred (read + write across passes)
-      const mbTransferred = (elements * 8 * 2 * passes) / (1024 * 1024);
-      const gbPerSec = (mbTransferred / 1024) / (elapsed / 1000);
-      const score = Math.round(gbPerSec * 140);
-      return { metric: `${gbPerSec.toFixed(2)} GB/s`, score };
-    }
+// ---------- day / night ----------
+const DAYC=new THREE.Color(0x87ceeb),NIGHTC=new THREE.Color(0x070a1c),ORANGE=new THREE.Color(0xff8c4a);
+const SKYC=new THREE.Color(),TMP=new THREE.Color();
+function sky(){
+  const a=tod*6.2832,sun=Math.sin(a);
+  const light=Math.max(.12,Math.min(1,.55+sun*.9)),s=(light-.12)/.88;
+  SF=s;UD.value=.3+.7*s;
+  SKYC.copy(NIGHTC).lerp(DAYC,s);
+  const dusk=Math.max(0,1-Math.abs(sun)*4)*.45;if(dusk>0)SKYC.lerp(ORANGE,dusk);
+  const c=camera.position;
+  if(isW(get(Math.floor(c.x),Math.floor(c.y),Math.floor(c.z)))){
+    TMP.set(0x1b4a8c).multiplyScalar(UD.value);
+    scene.fog.color.copy(TMP);scene.background.copy(TMP);scene.fog.near=.1;scene.fog.far=24}
+  else{scene.fog.color.copy(SKYC);scene.background.copy(SKYC);scene.fog.near=R*8;scene.fog.far=R*16-8}
+  sunM.position.set(c.x+Math.cos(a)*200,c.y+sun*200,c.z+40);
+  moonM.position.set(c.x-Math.cos(a)*200,c.y-sun*200,c.z-40);
+  sunM.lookAt(c);moonM.lookAt(c);
+  sunM.visible=sun>-.15;moonM.visible=sun<.15;
+}
 
-    // 4. DOM & CSS Layout Engine
-    function runDomTest() {
-      const sandbox = document.getElementById('domSandbox');
-      const count = 1800;
-      const t0 = performance.now();
+// ---------- hotbar ----------
+const bar=document.getElementById('bar');
+for(let i=0;i<10;i++){
+  const d=document.createElement('div');d.className='slot ic';
+  d.style.backgroundSize=`${NT*38}px 38px`;
+  d.style.backgroundPosition=`-${BLOCKS[i+1][1]*38}px 0`;
+  d.innerHTML='<span class="cnt"></span>';
+  bar.appendChild(d);slots.push(d)}
+function updHotbar(){
+  slots.forEach((s,i)=>{const id=i+1,n=creative?'∞':(inv[id]||0);
+    s.firstChild.textContent=n;s.style.opacity=(creative||inv[id])?1:.4})}
+function selSlot(i){sel=i;slots.forEach((s,j)=>s.classList.toggle('sel',j==i))}
+selSlot(0);updHotbar();
 
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < count; i++) {
-        const div = document.createElement('div');
-        div.style.width = (i % 100) + 'px';
-        div.style.padding = '2px';
-        div.textContent = 'Node ' + i;
-        frag.appendChild(div);
-      }
-      sandbox.appendChild(frag);
-      // Force layout reflow
-      void sandbox.offsetHeight;
+// ---------- input ----------
+const msg=document.getElementById('msg'),hud=document.getElementById('hud');
+msg.onclick=()=>{initAudio();renderer.domElement.requestPointerLock()};
+renderer.domElement.addEventListener('click',()=>{if(!locked&&!invOpen){initAudio();renderer.domElement.requestPointerLock()}});
+document.getElementById('reset').onclick=e=>{
+  e.stopPropagation();
+  if(confirm('Delete the saved world?')){noSave=true;localStorage.removeItem(SAVE);location.reload()}};
+document.addEventListener('pointerlockchange',()=>{
+  locked=document.pointerLockElement===renderer.domElement;
+  if(locked&&invOpen){invOpen=false;panel.style.display='none'}
+  if(!locked){mouseL=false;for(const k in keys)keys[k]=false}
+  msg.style.display=(locked||invOpen)?'none':'flex'});
+document.addEventListener('pointerlockerror',()=>{invOpen=false;panel.style.display='none';msg.style.display='flex'});
+addEventListener('keydown',e=>{
+  keys[e.code]=true;
+  if(e.code=='Space')e.preventDefault();
+  if(e.code=='KeyE'){if(invOpen)closeInv();else if(locked)openInv();return}
+  if(!locked)return;
+  if(e.code=='KeyF'){P.fly=!P.fly;P.vy=0}
+  if(e.code=='KeyG'){creative=!creative;updHotbar()}
+  if(e.code=='KeyM')muted=!muted;
+  if(/^Digit[0-9]$/.test(e.code))selSlot((+e.code[5]+9)%10)});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('mousemove',e=>{
+  if(!locked)return;
+  P.yaw-=e.movementX*.0022;
+  P.pitch=Math.max(-1.55,Math.min(1.55,P.pitch-e.movementY*.0022))});
+addEventListener('wheel',e=>{if(locked)selSlot((sel+(e.deltaY>0?1:9))%10)});
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('mousedown',e=>{
+  if(!locked)return;
+  if(e.button===0){
+    const h=cast(),mh=pickMob(4.5);
+    if(mh&&(!h||mh.t<h.t)){hitMob(mh.m);return}
+    mouseL=true;return}
+  if(e.button===2){
+    const h=cast();if(!h)return;
+    const bx=h.x+h.nx,by=h.y+h.ny,bz=h.z+h.nz,id=sel+1;
+    if(!creative&&(id===9||!(inv[id]>0)))return;
+    if(solid(id)&&overlapsPlayer(bx,by,bz))return;
+    setBlock(bx,by,bz,id);sfx.blk(id,.8,0,0);
+    if(!creative){inv[id]--;updHotbar()}}});
+addEventListener('mouseup',e=>{if(e.button===0)mouseL=false});
 
-      const children = sandbox.children;
-      for (let i = 0; i < children.length; i += 2) {
-        children[i].style.width = ((i * 3) % 120) + 'px';
-      }
-      void sandbox.offsetHeight;
-      sandbox.innerHTML = '';
+// ---------- start ----------
+rebuild(addChunk(0,0));dirty.clear();
+if(loaded&&loaded.p){[P.x,P.y,P.z,P.yaw,P.pitch]=loaded.p}
+else{P.y=Math.max(height(8,8),SEA)+2}
 
-      const elapsed = performance.now() - t0;
-      const score = Math.round(180000 / Math.max(elapsed, 1));
-      return { metric: `${elapsed.toFixed(0)} ms`, score };
-    }
-
-    // 5. HTML5 2D Canvas Stress Test (2.5 seconds)
-    function runCanvasGpuTest() {
-      return new Promise((resolve) => {
-        const canvas = document.getElementById('benchCanvas');
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.floor(rect.width * dpr);
-        canvas.height = Math.floor(rect.height * dpr);
-        const ctx = canvas.getContext('2d');
-
-        const particleCount = 1400;
-        const particles = Array.from({ length: particleCount }, (_, i) => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 6 * dpr,
-          vy: (Math.random() - 0.5) * 6 * dpr,
-          r: (2 + (i % 5)) * dpr,
-          hue: i % 360
-        }));
-
-        let frames = 0;
-        const duration = 2500;
-        const t0 = performance.now();
-
-        function frame(now) {
-          const elapsed = now - t0;
-          ctx.fillStyle = 'rgba(2, 6, 23, 0.25)';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          for (let i = 0; i < particleCount; i++) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-            ctx.fillStyle = `hsla(${p.hue}, 85%, 60%, 0.75)`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          frames++;
-          if (elapsed < duration) {
-            requestAnimationFrame(frame);
-          } else {
-            const fps = (frames / (elapsed / 1000));
-            const score = Math.round(fps * 22);
-            resolve({ metric: `${fps.toFixed(1)} FPS`, score });
-          }
-        }
-        requestAnimationFrame(frame);
-      });
-    }
-
-    document.getElementById('startBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('startBtn');
-      btn.disabled = true;
-      document.getElementById('totalScore').textContent = 'Running...';
-
-      setProgress(10, 'Running 1/5: Single-Core CPU Math...');
-      await sleep(60);
-      const r1 = runSingleCore();
-      document.getElementById('m-single').textContent = r1.metric;
-      document.getElementById('s-single').textContent = r1.score;
-
-      setProgress(30, `Running 2/5: Multi-Core CPU (${cores} Workers)...`);
-      await sleep(60);
-      const r2 = await runMultiCore();
-      document.getElementById('m-multi').textContent = r2.metric;
-      document.getElementById('s-multi').textContent = r2.score;
-
-      setProgress(55, 'Running 3/5: RAM Array Bandwidth...');
-      await sleep(60);
-      const r3 = runMemoryTest();
-      document.getElementById('m-mem').textContent = r3.metric;
-      document.getElementById('s-mem').textContent = r3.score;
-
-      setProgress(75, 'Running 4/5: DOM & Layout Reflow...');
-      await sleep(60);
-      const r4 = runDomTest();
-      document.getElementById('m-dom').textContent = r4.metric;
-      document.getElementById('s-dom').textContent = r4.score;
-
-      setProgress(90, 'Running 5/5: HTML5 2D Canvas GPU...');
-      await sleep(60);
-      const r5 = await runCanvasGpuTest();
-      document.getElementById('m-gpu').textContent = r5.metric;
-      document.getElementById('s-gpu').textContent = r5.score;
-
-      const total = r1.score + r2.score + r3.score + r4.score + r5.score;
-      document.getElementById('totalScore').textContent = total.toLocaleString();
-      setProgress(100, 'Benchmark complete.');
-      btn.disabled = false;
-    });
-  </script>
-</body>
-</html>
+// ---------- main loop ----------
+let last=performance.now(),spawnT=0,hsT=0,flowT=0,lastHud='',stepD=0,wasSw=false;
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  step(dt);
+  if(P.sw&&!wasSw)sfx.splash();wasSw=P.sw;
+  if(P.ground&&!P.fly&&(P.vx||P.vz)){
+    stepD+=Math.hypot(P.vx,P.vz)*dt;
+    if(stepD>2.1){stepD=0;sfx.blk(get(Math.floor(P.x),Math.floor(P.y-.2),Math.floor(P.z)),1,0,1)}}
+  tod=(tod+dt/DAY)%1;
+  const pcx=Math.floor(P.x/CS),pcz=Math.floor(P.z/CS),k=pcx+','+pcz;
+  if(k!==lastC){
+    lastC=k;queue=[];
+    for(let dx=-R;dx<=R;dx++)for(let dz=-R;dz<=R;dz++){
+      const d2=dx*dx+dz*dz;
+      if(d2<=R*R&&!chunks.has(key(pcx+dx,pcz+dz)))queue.push([pcx+dx,pcz+dz,d2])}
+    queue.sort((a,b)=>b[2]-a[2])}
+  for(let i=0;i<2&&queue.length;i++){
+    const q=queue.pop();if(!chunks.has(key(q[0],q[1])))addChunk(q[0],q[1])}
+  flowT+=dt;if(flowT>.15){flowT=0;flowTick()}
+  let n=0;
+  for(const c of dirty){rebuild(c);dirty.delete(c);if(++n>=3)break}
+  spawnT+=dt;if(spawnT>1.5){spawnT=0;if(mobs.filter(m=>!m.h).length<10)trySpawn()}
+  hsT+=dt;if(hsT>2){hsT=0;if(mobs.filter(m=>m.h).length<7)trySpawnHostile()}
+  for(let i=mobs.length-1;i>=0;i--){
+    const m=mobs[i];
+    if(Math.hypot(m.x-P.x,m.z-P.z)>80||m.y<-10){scene.remove(m.g);mobs.splice(i,1);continue}
+    updMob(m,dt);
+    if(m.hp<=0){scene.remove(m.g);mobs.splice(i,1)}}
+  regen+=dt;if(regen>3){regen=0;if(P.hp<20)P.hp++}
+  camera.position.set(P.x,P.y+1.62,P.z);
+  camera.rotation.set(P.pitch,P.yaw,0);
+  mineTick(dt);music(dt);caveAmb(dt);
+  sky();
+  const hr=(tod*24+6)%24,clock=String(Math.floor(hr)).padStart(2,'0')+':'+String(Math.floor(hr%1*60)).padStart(2,'0');
+  const tr=tier();
+  const ht='Time '+clock+'   '+'♥'.repeat(Math.max(0,Math.ceil(P.hp/2)))+'   |   '+(creative?'Creative':'Survival')+
+    '   |   '+(tr?PNAME[tr]+' ('+(dur[tr]||PMAX[tr])+')':'Hand')+'   |   '+NAMES[sel+1]+(muted?'   (muted)':'');
+  if(ht!==lastHud){lastHud=ht;hud.textContent=ht}
+  const h=cast();
+  outline.visible=!!h;
+  if(h)outline.position.set(h.x+.5,h.y+.5,h.z+.5);
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(loop);
+</script>
+</body></html>
