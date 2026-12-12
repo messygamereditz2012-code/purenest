@@ -3,66 +3,407 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PureNest — Coming Soon</title>
+  <title>HTML5 Device Benchmark</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --good: #4ade80;
     }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 24px;
-      text-align: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
     .card {
-      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin: 0; }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+    .spec-box {
+      background: #0f172a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .spec-label { color: var(--muted); font-size: 0.75rem; display: block; }
+    button {
       width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 36px 28px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
-      font-size: 0.8rem;
+      padding: 14px;
+      font-size: 1rem;
       font-weight: 600;
-      padding: 6px 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
       border-radius: 999px;
-      margin-bottom: 16px;
+      overflow: hidden;
+      margin-top: 12px;
     }
-    h1 {
-      font-size: 1.9rem;
-      margin-bottom: 12px;
-    }
-    p {
-      color: #cbd5e1;
-      line-height: 1.6;
-      margin-bottom: 24px;
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--good);
+      transition: width 0.2s ease;
     }
     .status {
-      font-size: 0.875rem;
-      color: #94a3b8;
-      border-top: 1px solid #334155;
-      padding-top: 16px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+    .total-score {
+      text-align: center;
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .total-score span {
+      display: block;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--good);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    canvas {
+      width: 100%;
+      height: 180px;
+      background: #020617;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    #domSandbox {
+      height: 0;
+      overflow: hidden;
+      position: absolute;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Live Placeholder</span>
-    <h1>PureNest</h1>
-    <p>This site is connected to GitHub and Netlify. Edit <code>index.html</code> in your repository to publish your real content.</p>
-    <div class="status">Status: Online &amp; ready for updates</div>
-  </main>
+  <div class="container">
+    <div class="card">
+      <h1>HTML5 Device Benchmark</h1>
+      <p class="sub">Tests single-core math, multi-core Web Workers, RAM throughput, DOM layout, and 2D Canvas GPU rasterization.</p>
+      <div class="specs" id="deviceSpecs"></div>
+    </div>
+
+    <div class="card">
+      <button id="startBtn">Run Full Benchmark</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status" id="statusText">Ready. Keep this tab visible during the test.</div>
+    </div>
+
+    <div class="card">
+      <canvas id="benchCanvas"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="total-score">
+        <small style="color: var(--muted)">COMPOSITE DEVICE SCORE</small>
+        <span id="totalScore">—</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Workload</th>
+            <th style="text-align:right">Metric</th>
+            <th style="text-align:right">Score</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr><td>1. CPU Single-Core (Math)</td><td class="num" id="m-single">—</td><td class="num" id="s-single">—</td></tr>
+          <tr><td>2. CPU Multi-Core (Workers)</td><td class="num" id="m-multi">—</td><td class="num" id="s-multi">—</td></tr>
+          <tr><td>3. RAM Array Bandwidth</td><td class="num" id="m-mem">—</td><td class="num" id="s-mem">—</td></tr>
+          <tr><td>4. DOM & CSS Reflow</td><td class="num" id="m-dom">—</td><td class="num" id="s-dom">—</td></tr>
+          <tr><td>5. HTML5 Canvas 2D GPU</td><td class="num" id="m-gpu">—</td><td class="num" id="s-gpu">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="domSandbox"></div>
+
+  <script>
+    const cores = navigator.hardwareConcurrency || 4;
+    const ram = navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'Unknown';
+    const dpr = window.devicePixelRatio || 1;
+
+    document.getElementById('deviceSpecs').innerHTML = `
+      <div class="spec-box"><span class="spec-label">Logical Cores</span><strong>${cores} Threads</strong></div>
+      <div class="spec-box"><span class="spec-label">Reported RAM</span><strong>${ram}</strong></div>
+      <div class="spec-box"><span class="spec-label">Pixel Ratio</span><strong>${dpr.toFixed(2)}x</strong></div>
+      <div class="spec-box"><span class="spec-label">Resolution</span><strong>${screen.width}×${screen.height}</strong></div>
+    `;
+
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+    const statusEl = document.getElementById('statusText');
+    const barEl = document.getElementById('progressBar');
+
+    function setProgress(pct, text) {
+      barEl.style.width = `${pct}%`;
+      statusEl.textContent = text;
+    }
+
+    // 1. Single-Core CPU: Prime Sieve + Trig Loop
+    function runSingleCore() {
+      const limit = 250000;
+      const t0 = performance.now();
+      let ops = 0;
+
+      for (let run = 0; run < 4; run++) {
+        const sieve = new Uint8Array(limit);
+        for (let i = 2; i * i < limit; i++) {
+          if (!sieve[i]) {
+            for (let j = i * i; j < limit; j += i) sieve[j] = 1;
+          }
+        }
+        let acc = 0;
+        for (let k = 1; k <= 300000; k++) {
+          acc += Math.sin(k * 0.001) * Math.cos(k * 0.002);
+        }
+        ops += acc > -9999999 ? 1 : 0;
+      }
+
+      const elapsed = performance.now() - t0;
+      const score = Math.round(450000 / Math.max(elapsed, 1));
+      return { metric: `${elapsed.toFixed(0)} ms`, score };
+    }
+
+    // 2. Multi-Core CPU: Inline Blob Web Workers
+    function runMultiCore() {
+      return new Promise((resolve) => {
+        const workerCode = `
+          self.onmessage = function(e) {
+            const iters = e.data;
+            let sum = 0;
+            for (let i = 1; i <= iters; i++) {
+              sum += Math.sqrt(i) * Math.tan(i % 90);
+            }
+            self.postMessage(sum);
+          };
+        `;
+        const blob = new Blob([workerCode], { type: 'application/javascript' });
+        const url = URL.createObjectURL(blob);
+        const perWorkerIters = 2500000;
+        let finished = 0;
+        const t0 = performance.now();
+
+        for (let w = 0; w < cores; w++) {
+          const worker = new Worker(url);
+          worker.onmessage = () => {
+            worker.terminate();
+            finished++;
+            if (finished === cores) {
+              URL.revokeObjectURL(url);
+              const elapsed = performance.now() - t0;
+              const totalOps = (cores * perWorkerIters) / 1e6;
+              const mops = (totalOps / (elapsed / 1000)).toFixed(1);
+              const score = Math.round((cores * 220000) / Math.max(elapsed, 1));
+              resolve({ metric: `${mops} Mops/s`, score });
+            }
+          };
+          worker.postMessage(perWorkerIters);
+        }
+      });
+    }
+
+    // 3. RAM Bandwidth & TypedArray Throughput
+    function runMemoryTest() {
+      const elements = 8 * 1024 * 1024; // 64 MB Float64Array
+      const a = new Float64Array(elements);
+      const b = new Float64Array(elements);
+      for (let i = 0; i < elements; i += 64) a[i] = i * 0.5;
+
+      const t0 = performance.now();
+      const passes = 6;
+      for (let p = 0; p < passes; p++) {
+        b.set(a);
+        for (let i = 0; i < elements; i += 16) {
+          a[i] = b[i] + 1.25;
+        }
+      }
+      const elapsed = performance.now() - t0;
+      // Approximate MB transferred (read + write across passes)
+      const mbTransferred = (elements * 8 * 2 * passes) / (1024 * 1024);
+      const gbPerSec = (mbTransferred / 1024) / (elapsed / 1000);
+      const score = Math.round(gbPerSec * 140);
+      return { metric: `${gbPerSec.toFixed(2)} GB/s`, score };
+    }
+
+    // 4. DOM & CSS Layout Engine
+    function runDomTest() {
+      const sandbox = document.getElementById('domSandbox');
+      const count = 1800;
+      const t0 = performance.now();
+
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.style.width = (i % 100) + 'px';
+        div.style.padding = '2px';
+        div.textContent = 'Node ' + i;
+        frag.appendChild(div);
+      }
+      sandbox.appendChild(frag);
+      // Force layout reflow
+      void sandbox.offsetHeight;
+
+      const children = sandbox.children;
+      for (let i = 0; i < children.length; i += 2) {
+        children[i].style.width = ((i * 3) % 120) + 'px';
+      }
+      void sandbox.offsetHeight;
+      sandbox.innerHTML = '';
+
+      const elapsed = performance.now() - t0;
+      const score = Math.round(180000 / Math.max(elapsed, 1));
+      return { metric: `${elapsed.toFixed(0)} ms`, score };
+    }
+
+    // 5. HTML5 2D Canvas Stress Test (2.5 seconds)
+    function runCanvasGpuTest() {
+      return new Promise((resolve) => {
+        const canvas = document.getElementById('benchCanvas');
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        const ctx = canvas.getContext('2d');
+
+        const particleCount = 1400;
+        const particles = Array.from({ length: particleCount }, (_, i) => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 6 * dpr,
+          vy: (Math.random() - 0.5) * 6 * dpr,
+          r: (2 + (i % 5)) * dpr,
+          hue: i % 360
+        }));
+
+        let frames = 0;
+        const duration = 2500;
+        const t0 = performance.now();
+
+        function frame(now) {
+          const elapsed = now - t0;
+          ctx.fillStyle = 'rgba(2, 6, 23, 0.25)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = 0; i < particleCount; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+            ctx.fillStyle = `hsla(${p.hue}, 85%, 60%, 0.75)`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          frames++;
+          if (elapsed < duration) {
+            requestAnimationFrame(frame);
+          } else {
+            const fps = (frames / (elapsed / 1000));
+            const score = Math.round(fps * 22);
+            resolve({ metric: `${fps.toFixed(1)} FPS`, score });
+          }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    document.getElementById('startBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('startBtn');
+      btn.disabled = true;
+      document.getElementById('totalScore').textContent = 'Running...';
+
+      setProgress(10, 'Running 1/5: Single-Core CPU Math...');
+      await sleep(60);
+      const r1 = runSingleCore();
+      document.getElementById('m-single').textContent = r1.metric;
+      document.getElementById('s-single').textContent = r1.score;
+
+      setProgress(30, `Running 2/5: Multi-Core CPU (${cores} Workers)...`);
+      await sleep(60);
+      const r2 = await runMultiCore();
+      document.getElementById('m-multi').textContent = r2.metric;
+      document.getElementById('s-multi').textContent = r2.score;
+
+      setProgress(55, 'Running 3/5: RAM Array Bandwidth...');
+      await sleep(60);
+      const r3 = runMemoryTest();
+      document.getElementById('m-mem').textContent = r3.metric;
+      document.getElementById('s-mem').textContent = r3.score;
+
+      setProgress(75, 'Running 4/5: DOM & Layout Reflow...');
+      await sleep(60);
+      const r4 = runDomTest();
+      document.getElementById('m-dom').textContent = r4.metric;
+      document.getElementById('s-dom').textContent = r4.score;
+
+      setProgress(90, 'Running 5/5: HTML5 2D Canvas GPU...');
+      await sleep(60);
+      const r5 = await runCanvasGpuTest();
+      document.getElementById('m-gpu').textContent = r5.metric;
+      document.getElementById('s-gpu').textContent = r5.score;
+
+      const total = r1.score + r2.score + r3.score + r4.score + r5.score;
+      document.getElementById('totalScore').textContent = total.toLocaleString();
+      setProgress(100, 'Benchmark complete.');
+      btn.disabled = false;
+    });
+  </script>
 </body>
 </html>
