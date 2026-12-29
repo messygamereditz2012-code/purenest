@@ -47,7 +47,6 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* Interactive 4x4 Ordered-Dither Canvas Layer */
     #ditherCanvas {
       position: fixed;
       inset: 0;
@@ -58,7 +57,6 @@
       opacity: 0.9;
     }
 
-    /* Navigation */
     header {
       position: sticky;
       top: 0;
@@ -139,10 +137,8 @@
       100% { transform: scale(1.9); opacity: 0; }
     }
 
-    /* Main Content Wrapper */
     main { position: relative; z-index: 1; }
 
-    /* Hero Section */
     .hero {
       min-height: calc(100vh - 74px);
       padding: 56px clamp(20px, 4vw, 48px) 64px;
@@ -160,9 +156,7 @@
       flex-wrap: wrap;
     }
 
-    .definition {
-      max-width: 260px;
-    }
+    .definition { max-width: 260px; }
     .def-bar {
       width: 32px;
       height: 1px;
@@ -170,11 +164,7 @@
       margin-bottom: 10px;
     }
     .definition p { margin: 0; }
-    .def-word {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-style: italic;
-    }
+    .def-word { font-family: var(--font-display); font-size: 17px; font-style: italic; }
     .def-kind {
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -183,49 +173,15 @@
       color: var(--mist);
       margin-left: 6px;
     }
-    .def-text {
-      font-size: 12.5px;
-      color: var(--mist);
-      margin-top: 6px !important;
-    }
+    .def-text { font-size: 12.5px; color: var(--mist); margin-top: 6px !important; }
 
-    .specimen-meta {
-      display: flex;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .specimen {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .specimen-dot {
-      width: 9px;
-      height: 9px;
-      background: var(--sun);
-      margin-top: 4px;
-      flex-shrink: 0;
-    }
-    .specimen-val {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-    }
-    .specimen-lbl {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mist);
-    }
+    .specimen-meta { display: flex; gap: 28px; flex-wrap: wrap; }
+    .specimen { display: flex; align-items: flex-start; gap: 10px; }
+    .specimen-dot { width: 9px; height: 9px; background: var(--sun); margin-top: 4px; flex-shrink: 0; }
+    .specimen-val { display: block; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .specimen-lbl { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mist); }
 
-    .hero-center {
-      text-align: center;
-      margin: 40px 0;
-    }
-
+    .hero-center { text-align: center; margin: 40px 0; }
     .headline {
       font-family: var(--font-display);
       font-weight: 300;
@@ -234,29 +190,12 @@
       letter-spacing: -0.035em;
       margin: 0;
     }
-    .headline em {
-      font-style: italic;
-      color: var(--sun);
-    }
+    .headline em { font-style: italic; color: var(--sun); }
 
-    .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
+    .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+    .pitch { max-width: 390px; }
+    .pitch p { font-size: 15px; color: rgba(233, 227, 208, 0.85); margin: 0 0 20px; }
 
-    .pitch {
-      max-width: 390px;
-    }
-    .pitch p {
-      font-size: 15px;
-      color: rgba(233, 227, 208, 0.85);
-      margin: 0 0 20px;
-    }
-
-    /* Sun-Fill Cursor Button */
     .btn-sun {
       position: relative;
       isolation: isolate;
@@ -284,46 +223,20 @@
       clip-path: circle(0% at var(--mx, 50%) var(--my, 100%));
       transition: clip-path 0.55s var(--ease-out-soft);
     }
-    .btn-sun:hover::before {
-      clip-path: circle(160% at var(--mx, 50%) var(--my, 100%));
-    }
-    .btn-sun svg {
-      transition: transform 0.4s var(--ease-out-soft);
-    }
-    .btn-sun:hover svg {
-      transform: translateX(3px) rotate(-45deg);
-    }
+    .btn-sun:hover::before { clip-path: circle(160% at var(--mx, 50%) var(--my, 100%)); }
+    .btn-sun svg { transition: transform 0.4s var(--ease-out-soft); }
+    .btn-sun:hover svg { transform: translateX(3px) rotate(-45deg); }
 
-    .dial-wrap {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-align: right;
-    }
-    .dial-caption {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-style: italic;
-      margin: 0;
-    }
-    .dial-sub {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mist);
-      margin: 2px 0 0;
-    }
+    .dial-wrap { display: flex; align-items: center; gap: 16px; text-align: right; }
+    .dial-caption { font-family: var(--font-display); font-size: 15px; font-style: italic; margin: 0; }
+    .dial-sub { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mist); margin: 2px 0 0; }
 
-    /* Sections */
     section {
       padding: 88px clamp(20px, 6vw, 72px);
       border-top: 1px solid var(--hair);
       background: rgba(13, 53, 35, 0.45);
     }
-    section.alt {
-      background: rgba(23, 82, 54, 0.65);
-    }
+    section.alt { background: rgba(23, 82, 54, 0.65); }
 
     .section-head {
       max-width: 1120px;
@@ -352,7 +265,6 @@
       margin: 0;
     }
 
-    /* Grid Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -370,41 +282,13 @@
       flex-direction: column;
       transition: border-color 0.25s, transform 0.25s var(--ease-out-soft);
     }
-    .card:hover {
-      border-color: var(--sun);
-      transform: translateY(-3px);
-    }
-    .card-idx {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--sun);
-      margin-bottom: 14px;
-    }
-    .card h3 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 24px;
-      margin: 0 0 10px;
-    }
-    .card p {
-      font-size: 14px;
-      color: var(--mist);
-      margin: 0 0 20px;
-      flex-grow: 1;
-    }
-    .price {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      color: var(--paper);
-      font-variant-numeric: tabular-nums;
-    }
-    .card-note {
-      font-size: 11.5px !important;
-      margin: 6px 0 0 !important;
-      flex-grow: 0 !important;
-    }
+    .card:hover { border-color: var(--sun); transform: translateY(-3px); }
+    .card-idx { font-family: var(--font-mono); font-size: 11px; color: var(--sun); margin-bottom: 14px; }
+    .card h3 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin: 0 0 10px; }
+    .card p { font-size: 14px; color: var(--mist); margin: 0 0 20px; flex-grow: 1; }
+    .price { font-family: var(--font-mono); font-size: 24px; color: var(--paper); font-variant-numeric: tabular-nums; }
+    .card-note { font-size: 11.5px !important; margin: 6px 0 0 !important; flex-grow: 0 !important; }
 
-    /* Order Form */
     .form-container {
       max-width: 780px;
       margin: 0 auto;
@@ -426,19 +310,9 @@
     }
 
     .form-group { margin-bottom: 18px; }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--paper);
-      margin-bottom: 7px;
-      font-weight: 500;
-    }
+    label { display: block; font-size: 13px; color: var(--paper); margin-bottom: 7px; font-weight: 500; }
 
     input, select, textarea {
       width: 100%;
@@ -459,12 +333,7 @@
     }
     textarea { min-height: 105px; resize: vertical; }
 
-    input[type="file"] {
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--mist);
-      cursor: pointer;
-    }
+    input[type="file"] { padding: 10px 12px; font-size: 12.5px; color: var(--mist); cursor: pointer; }
     input[type="file"]::file-selector-button {
       background: var(--ink-surface);
       color: var(--paper);
@@ -477,11 +346,7 @@
       cursor: pointer;
     }
 
-    .help {
-      font-size: 12.5px;
-      color: var(--mist);
-      margin: 4px 0 14px;
-    }
+    .help { font-size: 12.5px; color: var(--mist); margin: 4px 0 14px; }
 
     .price-box {
       background: rgba(215, 242, 100, 0.08);
@@ -490,35 +355,11 @@
       padding: 18px 20px;
       margin: 26px 0 22px;
     }
-    .price-box .lbl {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mist);
-    }
-    .price-box strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 400;
-      color: var(--sun);
-      margin: 2px 0;
-    }
+    .price-box .lbl { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mist); }
+    .price-box strong { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 400; color: var(--sun); margin: 2px 0; }
 
-    .check-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-size: 13px;
-      color: var(--mist);
-      cursor: pointer;
-    }
-    .check-row input {
-      width: auto;
-      margin-top: 3px;
-      accent-color: var(--sun);
-    }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--mist); cursor: pointer; }
+    .check-row input { width: auto; margin-top: 3px; accent-color: var(--sun); }
 
     .error-box {
       display: none;
@@ -531,42 +372,25 @@
       font-size: 13px;
     }
 
-    .submit-btn {
-      width: 100%;
-      height: 50px;
-      margin-top: 20px;
-      justify-content: center;
-      font-size: 14.5px;
-    }
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .submit-btn { width: 100%; height: 50px; margin-top: 20px; justify-content: center; font-size: 14.5px; }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    #thankYouMessage {
-      display: none;
-      text-align: center;
-      padding: 40px 16px;
-    }
+    #thankYouMessage { display: none; text-align: center; padding: 40px 16px; }
     .check-circle {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      border: 1.5px solid var(--sun);
-      color: var(--sun);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
+      width: 60px; height: 60px; margin: 0 auto 18px;
+      border-radius: 50%; border: 1.5px solid var(--sun); color: var(--sun);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
     }
-    #thankYouMessage h2 {
-      font-family: var(--font-display);
-      font-weight: 300;
-      font-size: 36px;
-      margin: 0 0 10px;
-    }
+    #thankYouMessage h2 { font-family: var(--font-display); font-weight: 300; font-size: 36px; margin: 0 0 10px; }
     #thankYouMessage a { color: var(--sun); text-decoration: underline; }
+
+    .fallback-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
 
     footer {
       border-top: 1px solid var(--hair);
@@ -620,7 +444,6 @@
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero" style="border-top:none; background:transparent;">
       <div class="hero-top">
         <div class="definition">
@@ -640,7 +463,7 @@
           <div class="specimen">
             <span class="specimen-dot"></span>
             <span>
-              <span class="specimen-val" id="liveCounter">42 ms</span>
+              <span class="specimen-val">42 ms</span>
               <span class="specimen-lbl">Avg. load target</span>
             </span>
           </div>
@@ -684,7 +507,6 @@
       </div>
     </section>
 
-    <!-- Services -->
     <section id="services">
       <div class="section-head">
         <h2>What we <em>build</em></h2>
@@ -723,7 +545,6 @@
       </div>
     </section>
 
-    <!-- Process -->
     <section id="process" class="alt">
       <div class="section-head">
         <h2>How it <em>works</em></h2>
@@ -754,7 +575,6 @@
       </div>
     </section>
 
-    <!-- Order Form -->
     <section id="order">
       <div class="section-head">
         <h2>Place your <em>order</em></h2>
@@ -917,6 +737,15 @@
                 <path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
             </button>
+
+            <div class="fallback-actions">
+              <button type="button" class="status-pill" id="directPostBtn" style="background:transparent; color:var(--paper); cursor:pointer;">
+                <span>Direct POST (Activate / Bypass AJAX)</span>
+              </button>
+              <a class="status-pill" id="mailtoFallbackLink" href="mailto:exceptionshappen@gmail.com?subject=PixelForge%20Order">
+                <span>Email via Mail App</span>
+              </a>
+            </div>
           </form>
         </div>
 
@@ -951,7 +780,7 @@
       });
     });
 
-    /* ---------- 2. Interactive Heliotrope 4x4 Ordered-Dither Canvas ---------- */
+    /* ---------- 2. Interactive 4x4 Ordered-Dither Canvas ---------- */
     const canvas = document.getElementById('ditherCanvas');
     const ctx = canvas.getContext('2d');
     const needle = document.getElementById('dialNeedle');
@@ -960,7 +789,7 @@
     const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     const CELL = 8;
     let cols = 0, rows = 0;
-    const ptr = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false, last: 0 };
+    const ptr = { x: window.innerWidth / 2, y: window.innerHeight / 2, last: 0 };
     const ring = { x: 0, y: 0, r: 0, power: 0 };
 
     function resize() {
@@ -975,7 +804,6 @@
     window.addEventListener('pointermove', e => {
       ptr.x = e.clientX;
       ptr.y = e.clientY;
-      ptr.active = true;
       ptr.last = performance.now();
       const angle = Math.atan2(e.clientY - window.innerHeight / 2, e.clientX - window.innerWidth / 2) * (180 / Math.PI) + 90;
       if (needle) needle.setAttribute('transform', `rotate(${angle.toFixed(1)} 36 36)`);
@@ -1035,7 +863,7 @@
     }
     requestAnimationFrame(drawDither);
 
-    /* ---------- 3. Original PixelForge Form Logic ---------- */
+    /* ---------- 3. Form Validation, Timeout AJAX, Direct POST & Mailto Fallback ---------- */
     const form = document.getElementById("orderForm");
     const formWrapper = document.getElementById("formWrapper");
     const thankYouMessage = document.getElementById("thankYouMessage");
@@ -1045,6 +873,8 @@
     const websiteType = document.getElementById("websiteType");
     const selectedPrice = document.getElementById("selectedPrice");
     const newOrderBtn = document.getElementById("newOrderBtn");
+    const directPostBtn = document.getElementById("directPostBtn");
+    const mailtoFallbackLink = document.getElementById("mailtoFallbackLink");
 
     const prices = {
       "Business Website": "₹1,000",
@@ -1068,13 +898,7 @@
       errorBox.style.display = "none";
     }
 
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      clearError();
-
-      const email = document.getElementById("email").value.trim();
-      document.getElementById("replyEmail").value = email;
-
+    function validateFiles() {
       const fileInputs = form.querySelectorAll('input[type="file"]');
       let totalSize = 0;
       const maxSingleSize = 3 * 1024 * 1024;
@@ -1083,34 +907,84 @@
       for (const input of fileInputs) {
         if (input.files.length > 0) {
           const file = input.files[0];
-
           if (!file.type.startsWith("image/")) {
-            showError(`"${file.name}" is not a valid image. Please upload JPG, PNG, or WEBP files only.`);
-            return;
+            return `"${file.name}" is not a valid image. Please upload JPG, PNG, or WEBP files only.`;
           }
           if (file.size > maxSingleSize) {
-            showError(`"${file.name}" is larger than 3 MB. Please choose a smaller image.`);
-            return;
+            return `"${file.name}" is larger than 3 MB. Please choose a smaller image.`;
           }
           totalSize += file.size;
         }
       }
-
       if (totalSize > maxTotalSize) {
-        showError("Your images are larger than 10 MB in total. Please choose smaller images.");
+        return "Your images are larger than 10 MB in total. Please choose smaller images.";
+      }
+      return null;
+    }
+
+    function syncMailto() {
+      const fd = new FormData(form);
+      const lines = [];
+      for (const [k, v] of fd.entries()) {
+        if (k.startsWith("_")) continue;
+        if (typeof v === "object" && "name" in v) {
+          if (v.name) lines.push(`${k}: ${v.name}`);
+        } else if (String(v).trim()) {
+          lines.push(`${k}: ${String(v).trim()}`);
+        }
+      }
+      const subject = encodeURIComponent("New PixelForge Website Order");
+      const body = encodeURIComponent(lines.join("\n"));
+      mailtoFallbackLink.href = `mailto:exceptionshappen@gmail.com?subject=${subject}&body=${body}`;
+    }
+    form.addEventListener("input", syncMailto);
+    form.addEventListener("change", syncMailto);
+
+    directPostBtn.addEventListener("click", () => {
+      clearError();
+      const fileErr = validateFiles();
+      if (fileErr) {
+        showError(fileErr);
         return;
       }
+      const email = document.getElementById("email").value.trim();
+      if (email) document.getElementById("replyEmail").value = email;
+      form.submit();
+    });
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      clearError();
+
+      const fileErr = validateFiles();
+      if (fileErr) {
+        showError(fileErr);
+        return;
+      }
+
+      const email = document.getElementById("email").value.trim();
+      document.getElementById("replyEmail").value = email;
+      syncMailto();
 
       submitLabel.textContent = "Submitting...";
       submitBtn.disabled = true;
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       try {
         const response = await fetch("https://formsubmit.co/ajax/exceptionshappen@gmail.com", {
           method: "POST",
-          body: new FormData(form)
+          headers: { "Accept": "application/json" },
+          body: new FormData(form),
+          signal: controller.signal
         });
+        clearTimeout(timeoutId);
 
-        if (!response.ok) throw new Error("Request failed");
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "FormSubmit rejected the request.");
+        }
 
         form.reset();
         selectedPrice.textContent = "₹1,000";
@@ -1118,7 +992,11 @@
         thankYouMessage.style.display = "block";
         document.getElementById("order").scrollIntoView({ behavior: "smooth" });
       } catch (err) {
-        showError("Could not send your order right now. Please try again or email exceptionshappen@gmail.com directly.");
+        clearTimeout(timeoutId);
+        const msg = err && err.name === "AbortError"
+          ? "Request timed out after 15s. Tap 'Direct POST' to activate/bypass AJAX, or use 'Email via Mail App'."
+          : (err && err.message ? err.message : "Could not send your order right now.");
+        showError(`${msg} You can also email exceptionshappen@gmail.com directly.`);
       } finally {
         submitLabel.textContent = "Submit My Order";
         submitBtn.disabled = false;
