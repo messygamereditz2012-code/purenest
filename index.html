@@ -40,11 +40,7 @@
       overflow-x: hidden;
     }
 
-    ::selection {
-      background: var(--sun);
-      color: var(--ink-deep);
-    }
-
+    ::selection { background: var(--sun); color: var(--ink-deep); }
     a { color: inherit; text-decoration: none; }
 
     #ditherCanvas {
@@ -80,17 +76,8 @@
       letter-spacing: -0.02em;
     }
 
-    .nav-center {
-      display: flex;
-      gap: 32px;
-      font-size: 13.5px;
-    }
-
-    .navlink {
-      position: relative;
-      opacity: 0.78;
-      transition: opacity 0.25s;
-    }
+    .nav-center { display: flex; gap: 32px; font-size: 13.5px; }
+    .navlink { position: relative; opacity: 0.78; transition: opacity 0.25s; }
     .navlink::after {
       content: '';
       position: absolute;
@@ -148,31 +135,12 @@
       position: relative;
     }
 
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
     .definition { max-width: 260px; }
-    .def-bar {
-      width: 32px;
-      height: 1px;
-      background: rgba(233, 227, 208, 0.4);
-      margin-bottom: 10px;
-    }
+    .def-bar { width: 32px; height: 1px; background: rgba(233, 227, 208, 0.4); margin-bottom: 10px; }
     .definition p { margin: 0; }
     .def-word { font-family: var(--font-display); font-size: 17px; font-style: italic; }
-    .def-kind {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--mist);
-      margin-left: 6px;
-    }
+    .def-kind { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mist); margin-left: 6px; }
     .def-text { font-size: 12.5px; color: var(--mist); margin-top: 6px !important; }
 
     .specimen-meta { display: flex; gap: 28px; flex-wrap: wrap; }
@@ -256,14 +224,7 @@
       margin: 0;
     }
     .section-head h2 em { font-style: italic; color: var(--sun); }
-    .section-head p {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--mist);
-      margin: 0;
-    }
+    .section-head p { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--mist); margin: 0; }
 
     .grid {
       display: grid;
@@ -333,19 +294,6 @@
     }
     textarea { min-height: 105px; resize: vertical; }
 
-    input[type="file"] { padding: 10px 12px; font-size: 12.5px; color: var(--mist); cursor: pointer; }
-    input[type="file"]::file-selector-button {
-      background: var(--ink-surface);
-      color: var(--paper);
-      border: 1px solid var(--hair);
-      border-radius: 6px;
-      padding: 6px 12px;
-      margin-right: 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-    }
-
     .help { font-size: 12.5px; color: var(--mist); margin: 4px 0 14px; }
 
     .price-box {
@@ -357,9 +305,6 @@
     }
     .price-box .lbl { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mist); }
     .price-box strong { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 400; color: var(--sun); margin: 2px 0; }
-
-    .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--mist); cursor: pointer; }
-    .check-row input { width: auto; margin-top: 3px; accent-color: var(--sun); }
 
     .error-box {
       display: none;
@@ -384,13 +329,7 @@
     #thankYouMessage h2 { font-family: var(--font-display); font-weight: 300; font-size: 36px; margin: 0 0 10px; }
     #thankYouMessage a { color: var(--sun); text-decoration: underline; }
 
-    .fallback-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
+    .fallback-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 
     footer {
       border-top: 1px solid var(--hair);
@@ -479,8 +418,8 @@
       <div class="hero-bottom">
         <div class="pitch">
           <p>
-            Get a custom website built around your business, products, and photos.
-            Share your requirements below and we'll handle the rest.
+            Get a custom website built around your business, products, and goals.
+            Share your requirements and phone number below and we'll reach out.
           </p>
           <a href="#order" class="btn-sun sun-track">
             <span>Order your website</span>
@@ -520,21 +459,18 @@
           <p>Showcase your business, services, contact details, and location cleanly.</p>
           <div class="price">₹1,000</div>
         </div>
-
         <div class="card">
           <div class="card-idx">02</div>
           <h3>Portfolio Website</h3>
           <p>Present your work, projects, skills, and achievements in one place.</p>
           <div class="price">₹1,000</div>
         </div>
-
         <div class="card">
           <div class="card-idx">03</div>
           <h3>Landing Page</h3>
           <p>A focused single page built to introduce a product, offer, or launch.</p>
           <div class="price">₹1,000</div>
         </div>
-
         <div class="card">
           <div class="card-idx">04</div>
           <h3>Online Store</h3>
@@ -559,13 +495,13 @@
         </div>
         <div class="card">
           <div class="card-idx">STEP 02</div>
-          <h3>Share photos</h3>
-          <p>Attach pictures of your products, services, and shop or office location.</p>
+          <h3>Quick call / chat</h3>
+          <p>We contact you on your phone number or email to collect any photos or details.</p>
         </div>
         <div class="card">
           <div class="card-idx">STEP 03</div>
           <h3>Scope &amp; review</h3>
-          <p>We review your brief and follow up via email to confirm final details.</p>
+          <p>We confirm the final layout, features, and timeline with you.</p>
         </div>
         <div class="card">
           <div class="card-idx">STEP 04</div>
@@ -578,22 +514,15 @@
     <section id="order">
       <div class="section-head">
         <h2>Place your <em>order</em></h2>
-        <p>Photos &amp; brief go straight to our inbox</p>
+        <p>Fast order brief — we'll contact you to collect photos</p>
       </div>
 
       <div class="form-container">
         <div id="formWrapper">
-          <form
-            id="orderForm"
-            action="https://formsubmit.co/exceptionshappen@gmail.com"
-            method="POST"
-            enctype="multipart/form-data">
-
-            <input type="hidden" name="_subject" value="New PixelForge Website Order" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_replyto" id="replyEmail" />
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <form id="orderForm">
+            <input type="hidden" name="subject" value="New PixelForge Website Order" />
+            <input type="hidden" name="from_name" value="PixelForge (purenest.dpdns.org)" />
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
 
             <h3 style="margin-top:0;">01 · Contact &amp; Business</h3>
 
@@ -603,16 +532,23 @@
                 <input id="name" name="Customer Name" type="text" placeholder="Enter your name" required />
               </div>
               <div class="form-group">
-                <label for="email">Your Email Address *</label>
-                <input id="email" name="Customer Email" type="email" placeholder="you@example.com" required />
+                <label for="phone">Your Phone Number *</label>
+                <input id="phone" name="Phone Number" type="tel" placeholder="+91 98765 43210" pattern="[0-9+\-\s()]{7,18}" required />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
+                <label for="email">Your Email Address *</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
                 <label for="business">Your Business Name *</label>
                 <input id="business" name="Business Name" type="text" placeholder="Example: Rahul Furniture" required />
               </div>
+            </div>
+
+            <div class="form-row">
               <div class="form-group">
                 <label for="businessType">Business Category *</label>
                 <select id="businessType" name="Business Category" required>
@@ -626,20 +562,6 @@
                   <option value="Professional Services">Professional Services</option>
                   <option value="Other">Other</option>
                 </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="description">Tell us about your business *</label>
-              <textarea id="description" name="Business Description" placeholder="I own a business that..." required></textarea>
-            </div>
-
-            <h3>02 · Product or Service Details</h3>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="product">Product or service *</label>
-                <input id="product" name="Product or Service" type="text" placeholder="Example: Handmade wooden furniture" required />
               </div>
               <div class="form-group">
                 <label for="websiteType">Website type *</label>
@@ -655,6 +577,18 @@
             </div>
 
             <div class="form-group">
+              <label for="description">Tell us about your business *</label>
+              <textarea id="description" name="Business Description" placeholder="I own a business that..." required></textarea>
+            </div>
+
+            <h3>02 · Product or Service Details</h3>
+
+            <div class="form-group">
+              <label for="product">Product or service *</label>
+              <input id="product" name="Product or Service" type="text" placeholder="Example: Handmade wooden furniture" required />
+            </div>
+
+            <div class="form-group">
               <label for="productDescription">Describe your product or service</label>
               <textarea id="productDescription" name="Product Description" placeholder="What you sell or offer, key features, and details..."></textarea>
             </div>
@@ -664,43 +598,7 @@
               <textarea id="reason" name="Website Purpose" placeholder="I want to make a website because..." required></textarea>
             </div>
 
-            <h3>03 · Product &amp; Location Photos</h3>
-            <p class="help">Images only (JPG, PNG, WEBP). Max 3 MB per image, 10 MB combined.</p>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="product1">Product Photo 1</label>
-                <input id="product1" type="file" name="Product Photo 1" accept="image/jpeg,image/png,image/webp" />
-              </div>
-              <div class="form-group">
-                <label for="product2">Product Photo 2</label>
-                <input id="product2" type="file" name="Product Photo 2" accept="image/jpeg,image/png,image/webp" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="product3">Product Photo 3</label>
-                <input id="product3" type="file" name="Product Photo 3" accept="image/jpeg,image/png,image/webp" />
-              </div>
-              <div class="form-group">
-                <label for="location1">Location Photo 1</label>
-                <input id="location1" type="file" name="Location Photo 1" accept="image/jpeg,image/png,image/webp" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="location2">Location Photo 2</label>
-                <input id="location2" type="file" name="Location Photo 2" accept="image/jpeg,image/png,image/webp" />
-              </div>
-              <div class="form-group">
-                <label for="location3">Location Photo 3</label>
-                <input id="location3" type="file" name="Location Photo 3" accept="image/jpeg,image/png,image/webp" />
-              </div>
-            </div>
-
-            <h3>04 · Extras &amp; Confirmation</h3>
+            <h3>03 · Extras</h3>
 
             <div class="form-group">
               <label for="features">What features do you need?</label>
@@ -724,11 +622,6 @@
               <p class="help" style="margin:0;">Final scope and any additional costs will be confirmed before work begins.</p>
             </div>
 
-            <label class="check-row" for="permissionCheck">
-              <input id="permissionCheck" type="checkbox" name="Photo Permission" value="Customer confirms they have permission to share these images" required />
-              <span>I confirm that I have permission to share the information and images I upload.</span>
-            </label>
-
             <div class="error-box" id="errorBox" role="alert"></div>
 
             <button class="btn-sun sun-track submit-btn" type="submit" id="submitBtn">
@@ -739,9 +632,6 @@
             </button>
 
             <div class="fallback-actions">
-              <button type="button" class="status-pill" id="directPostBtn" style="background:transparent; color:var(--paper); cursor:pointer;">
-                <span>Direct POST (Activate / Bypass AJAX)</span>
-              </button>
               <a class="status-pill" id="mailtoFallbackLink" href="mailto:exceptionshappen@gmail.com?subject=PixelForge%20Order">
                 <span>Email via Mail App</span>
               </a>
@@ -752,7 +642,7 @@
         <div id="thankYouMessage">
           <div class="check-circle">&#10003;</div>
           <h2>Thank You!</h2>
-          <p>Your website order request has been submitted successfully.</p>
+          <p>Your website order request has been submitted. We'll reach out on your phone number or email shortly.</p>
           <p>
             For more info, contact
             <a href="mailto:exceptionshappen@gmail.com">exceptionshappen@gmail.com</a>.
@@ -863,7 +753,9 @@
     }
     requestAnimationFrame(drawDither);
 
-    /* ---------- 3. Form Validation, Timeout AJAX, Direct POST & Mailto Fallback ---------- */
+    /* ---------- 3. Form Submit (Web3Forms + Timeout + Mailto Fallback) ---------- */
+    const WEB3FORMS_KEY = "B3797aa0-daad-44ed-a655-d3c337d17a31";
+
     const form = document.getElementById("orderForm");
     const formWrapper = document.getElementById("formWrapper");
     const thankYouMessage = document.getElementById("thankYouMessage");
@@ -873,7 +765,6 @@
     const websiteType = document.getElementById("websiteType");
     const selectedPrice = document.getElementById("selectedPrice");
     const newOrderBtn = document.getElementById("newOrderBtn");
-    const directPostBtn = document.getElementById("directPostBtn");
     const mailtoFallbackLink = document.getElementById("mailtoFallbackLink");
 
     const prices = {
@@ -898,40 +789,12 @@
       errorBox.style.display = "none";
     }
 
-    function validateFiles() {
-      const fileInputs = form.querySelectorAll('input[type="file"]');
-      let totalSize = 0;
-      const maxSingleSize = 3 * 1024 * 1024;
-      const maxTotalSize = 10 * 1024 * 1024;
-
-      for (const input of fileInputs) {
-        if (input.files.length > 0) {
-          const file = input.files[0];
-          if (!file.type.startsWith("image/")) {
-            return `"${file.name}" is not a valid image. Please upload JPG, PNG, or WEBP files only.`;
-          }
-          if (file.size > maxSingleSize) {
-            return `"${file.name}" is larger than 3 MB. Please choose a smaller image.`;
-          }
-          totalSize += file.size;
-        }
-      }
-      if (totalSize > maxTotalSize) {
-        return "Your images are larger than 10 MB in total. Please choose smaller images.";
-      }
-      return null;
-    }
-
     function syncMailto() {
       const fd = new FormData(form);
       const lines = [];
       for (const [k, v] of fd.entries()) {
-        if (k.startsWith("_")) continue;
-        if (typeof v === "object" && "name" in v) {
-          if (v.name) lines.push(`${k}: ${v.name}`);
-        } else if (String(v).trim()) {
-          lines.push(`${k}: ${String(v).trim()}`);
-        }
+        if (k === "botcheck" || k === "subject" || k === "from_name") continue;
+        if (String(v).trim()) lines.push(`${k}: ${String(v).trim()}`);
       }
       const subject = encodeURIComponent("New PixelForge Website Order");
       const body = encodeURIComponent(lines.join("\n"));
@@ -940,30 +803,9 @@
     form.addEventListener("input", syncMailto);
     form.addEventListener("change", syncMailto);
 
-    directPostBtn.addEventListener("click", () => {
-      clearError();
-      const fileErr = validateFiles();
-      if (fileErr) {
-        showError(fileErr);
-        return;
-      }
-      const email = document.getElementById("email").value.trim();
-      if (email) document.getElementById("replyEmail").value = email;
-      form.submit();
-    });
-
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       clearError();
-
-      const fileErr = validateFiles();
-      if (fileErr) {
-        showError(fileErr);
-        return;
-      }
-
-      const email = document.getElementById("email").value.trim();
-      document.getElementById("replyEmail").value = email;
       syncMailto();
 
       submitLabel.textContent = "Submitting...";
@@ -973,17 +815,20 @@
       const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
-        const response = await fetch("https://formsubmit.co/ajax/exceptionshappen@gmail.com", {
+        const fd = new FormData(form);
+        fd.append("access_key", WEB3FORMS_KEY);
+        fd.append("replyto", document.getElementById("email").value.trim());
+
+        const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: { "Accept": "application/json" },
-          body: new FormData(form),
+          body: fd,
           signal: controller.signal
         });
         clearTimeout(timeoutId);
 
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.success === "false" || data.success === false) {
-          throw new Error(data.message || "FormSubmit rejected the request.");
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Submission rejected.");
         }
 
         form.reset();
@@ -993,10 +838,10 @@
         document.getElementById("order").scrollIntoView({ behavior: "smooth" });
       } catch (err) {
         clearTimeout(timeoutId);
-        const msg = err && err.name === "AbortError"
-          ? "Request timed out after 15s. Tap 'Direct POST' to activate/bypass AJAX, or use 'Email via Mail App'."
+        const reason = err && err.name === "AbortError"
+          ? "Request timed out after 15s."
           : (err && err.message ? err.message : "Could not send your order right now.");
-        showError(`${msg} You can also email exceptionshappen@gmail.com directly.`);
+        showError(`${reason} Use "Email via Mail App" below or email exceptionshappen@gmail.com directly.`);
       } finally {
         submitLabel.textContent = "Submit My Order";
         submitBtn.disabled = false;
